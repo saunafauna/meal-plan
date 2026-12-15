@@ -267,15 +267,25 @@
     font-size: 0.8rem;
     padding-top: 1.4rem;
   }
+  .draft-badge { display:inline-block; font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:0.2rem 0.55rem; margin-top:0.55rem; line-height:1.35; }
+  .heads-up { font-size:0.85rem; margin:0.55rem 0 0.4rem; padding:0.45rem 0.65rem; border-left:3px solid var(--accent-2); background:color-mix(in srgb, var(--accent-2) 10%, transparent); }
+  .tag.fod { color:var(--accent); border-color:var(--accent); }
+  .item .pl { font-size:0.72rem; color:var(--muted); white-space:nowrap; }
+  .item .fod { font-size:0.72rem; color:var(--accent); white-space:nowrap; }
+  .unused { font-size:0.88rem; color:var(--muted); margin:0.4rem 0 1rem; }
+  .unused ul { margin:0.3rem 0 0; padding-left:1.1rem; }
+
 </style>
 </head>
-<body>
+<body data-draft="auto">
 
 <div class="wrap">
   <header class="top">
     <p class="eyebrow">Meal Plan &middot; 2 people</p>
     <h1>Week of December 14</h1>
-    <p class="updated" id="page-updated" data-updated="2026-12-11">Updated today</p>
+    <p class="updated" id="page-updated" data-updated="2026-12-15">Updated today</p>
+    <p class="draft-badge">Auto draft &middot; picked by rules from this week&rsquo;s deals</p>
+    <p class="heads-up">Heads up: Superstore, Safeway, Save On Foods flyers end on Wed Dec 16, so buy those deals by then.</p>
   </header>
 </div>
 
@@ -283,6 +293,7 @@
   <div class="wrap">
     <a href="#deals">Shopping</a>
     <a href="#recipes">Recipes</a>
+    <a href="#sides">Sides</a>
     <a href="#favorites">Favorites</a>
   </div>
 </nav>
@@ -300,262 +311,430 @@
   </ul>
 
   <div class="store-group">
-    <h3>T&amp;T Supermarket</h3>
-    <p class="cat-label">Protein &amp; Produce</p>
-    <label class="item"><input type="checkbox"><span class="name">Crown broccoli (~2&frac12; lb: beef &amp; broccoli + sesame tofu) <span class="star">&starf;</span></span><span class="price num">$1.79/lb</span></label>
-    <label class="item"><input type="checkbox"><span class="name">T&amp;T traditional tofu, 700 g (sesame tofu)</span><span class="price num">$2.77</span></label>
-    <label class="item"><input type="checkbox"><span class="name">Thai basil, 1 big bunch (Thai basil chicken; regular price)</span><span class="price num">reg.</span></label>
-    <label class="item"><input type="checkbox"><span class="name">Ko-le cabbage (optional side) <span class="star">&starf;</span></span><span class="price num">$0.79/lb</span></label>
+    <h3>Real Canadian Superstore</h3>
+    <p class="cat-label">Protein</p>
+    <label class="item"><input type="checkbox"><span class="name">Basa Fillets, 908 g (Garlic Herb Baked Cod)</span><span class="price num">$8.00</span></label>
+    <p class="cat-label">Produce</p>
+    <label class="item"><input type="checkbox"><span class="name">PC Balancia Mid-Size Tomatoes On The Vine, 454 g (Classic Smash Burgers)</span><span class="price num">$5.00</span></label>
+    <label class="item"><input type="checkbox"><span class="name">No Name Pickles, Onions Or Onions, 375 ml (Classic Smash Burgers) <span class="fod">&#9888;&#65039; FODMAP</span></span><span class="price num">$2.50</span></label>
+    <label class="item"><input type="checkbox"><span class="name">PC Mushrooms Whole Cremini Or White, 454 g <span class="fod">&#9888;&#65039; FODMAP</span></span><span class="price num">$3.98</span></label>
     <p class="cat-label">Fruit &amp; Staples</p>
-    <label class="item"><input type="checkbox"><span class="name">Korean mandarin</span><span class="price num">$1.98/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Dole Pineapple, 398 ml <span class="pl">usual</span></span><span class="price num">$1.97</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Kraft Peanut Butter, 750 g/1 kg <span class="pl">usual</span></span><span class="price num">$5.99</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Philadelphia Cream Cheese Product, 227/250 g, Kraft Singles, 410 g <span class="pl">good</span></span><span class="price num">$4.47</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Suraj Dahi Yogurt, 650/750 g <span class="pl">best logged</span></span><span class="price num">$2.49</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Lotte Mochi Ice Cream, 270 g/Ml <span class="pl">usual</span> <span class="fod">&#9888;&#65039; FODMAP</span></span><span class="price num">$3.99</span></label>
+    <p class="cat-label">Pantry Stock-Up</p>
+    <label class="item"><input type="checkbox"><span class="name">Jasmine Gold Thai Jasmine Rice 100%, 18 kg <span class="pl">best logged</span></span><span class="price num">$27.99</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Knorr Broth Cubes, 63-72 g <span class="pl">usual</span></span><span class="price num">$2.98</span></label>
+  </div>
+
+  <div class="store-group">
+    <h3>T&amp;T Supermarket</h3>
+    <p class="cat-label">Produce</p>
+    <label class="item"><input type="checkbox"><span class="name">Green Beans (Parmesan Roasted Frozen Green Beans)</span><span class="price num">$2.88/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Crown Broccoli</span><span class="price num">$1.79/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Ko-Le Cabbage</span><span class="price num">$0.79/lb</span></label>
+    <p class="cat-label">Pantry Stock-Up</p>
+    <label class="item"><input type="checkbox"><span class="name">Datu Puti Soy Sauce &amp; Vinegar Value Pack <span class="pl">usual</span></span><span class="price num">$5.97</span></label>
   </div>
 
   <div class="store-group">
     <h3>Safeway</h3>
     <p class="cat-label">Protein</p>
-    <label class="item"><input type="checkbox"><span class="name">Regular ground beef, family size (~3&frac12; lb: 1&frac12; chili + 2 beef &amp; broccoli)</span><span class="price num">$4.99/lb</span></label>
-    <label class="item"><input type="checkbox"><span class="name">Air-chilled bone-in chicken thighs, family size (~2&frac14; lb, Thai basil chicken)</span><span class="price num">$4.99/lb</span></label>
-    <label class="item"><input type="checkbox"><span class="name">Boneless pork sirloin chops or roasts (optional freezer buy)</span><span class="price num">$3.99/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Fresh Regular Ground Beef (Classic Smash Burgers)</span><span class="price num">$4.99/lb</span></label>
+    <p class="cat-label">Produce</p>
+    <label class="item"><input type="checkbox"><span class="name">Orange, Purple or White-Fleshed Sweet Potatoes (Black Bean Sweet Potato Enchiladas)</span><span class="price num">$1.99/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Large Lemons (Garlic Herb Baked Cod)</span><span class="price num">$5.00</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Kale, Fennel Anise or Red or Green Swiss Chard</span><span class="price num">$3.49</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Avocados</span><span class="price num">$3.77</span></label>
     <p class="cat-label">Fruit &amp; Staples</p>
-    <label class="item"><input type="checkbox"><span class="name">Mandarins, 4 lb</span><span class="price num">$5.99</span></label>
-    <label class="item"><input type="checkbox"><span class="name">Fuyu persimmons</span><span class="price num">$0.99 ea</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Frozen Vegetables or Valley Selections <span class="pl">best logged</span></span><span class="price num">$2.49</span></label>
+    <label class="item"><input type="checkbox"><span class="name">COMPLIMENTS ORGANIC Frozen Fruit <span class="pl">usual</span></span><span class="price num">$8.99</span></label>
+    <p class="cat-label">Pantry Stock-Up</p>
+    <label class="item"><input type="checkbox"><span class="name">Extra Virgin Olive Oil <span class="pl">usual</span></span><span class="price num">$15.99</span></label>
   </div>
 
   <div class="store-group">
     <h3>Save On Foods</h3>
-    <p class="cat-label">Protein &amp; Produce</p>
-    <label class="item"><input type="checkbox"><span class="name">Pork tenderloin, fresh (~1&frac12; lb, 2 tenderloins) <span class="star">&starf;</span></span><span class="price num">$3.97/lb</span></label>
-    <label class="item"><input type="checkbox"><span class="name">Green onions &times; 2 (beef &amp; broccoli, sesame tofu, Thai basil chicken)</span><span class="price num">$1.99 ea</span></label>
-    <label class="item"><input type="checkbox"><span class="name">Ahi tuna (optional fresh fish night; load My Offers, first 2)</span><span class="price num">$1.99/100 g</span></label>
+    <p class="cat-label">Protein</p>
+    <label class="item"><input type="checkbox"><span class="name">Pork Tenderloin (Garlic Herb Roasted Pork Tenderloin)</span><span class="price num">$3.97/lb</span></label>
+    <p class="cat-label">Produce</p>
+    <label class="item"><input type="checkbox"><span class="name">Green Onions (Korean Ground Beef and Rice Bowls)</span><span class="price num">$1.99</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Organic Carrots (Honey Garlic Butter Roasted Carrots)</span><span class="price num">$3.99</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Long English Cucumbers</span><span class="price num">$2.99</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Brussels Sprouts</span><span class="price num">$3.99</span></label>
     <p class="cat-label">Fruit &amp; Staples</p>
-    <label class="item"><input type="checkbox"><span class="name">Russet potatoes, 10 lb</span><span class="price num">$4.99</span></label>
-    <label class="item"><input type="checkbox"><span class="name">Cara Cara oranges, 2 lb (buy 2+)</span><span class="price num">$3.99</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Mandarins <span class="pl">usual</span></span><span class="price num">$3.79/lb</span></label>
+    <p class="cat-label">Pantry Stock-Up</p>
+    <label class="item"><input type="checkbox"><span class="name">Aylmer Canned Tomatoes <span class="pl">usual</span></span><span class="price num">$5.00</span></label>
   </div>
 
-  <div class="store-group">
-    <h3>Real Canadian Superstore</h3>
-    <p class="cat-label">Fruit &amp; Staples</p>
-    <label class="item"><input type="checkbox"><span class="name">PC probiotic yogurt, 650 g</span><span class="price num">$3.50</span></label>
-    <p class="cat-label">Pantry Stock-Up</p>
-    <label class="item"><input type="checkbox"><span class="name">No Name broth, 900 ml (chili uses 1 cup)</span><span class="price num">$1.38</span></label>
-  </div>
 </section>
 
 <section id="recipes">
   <p class="eyebrow">Cook from here</p>
   <h2>Recipes</h2>
-  <p class="lead">Broccoli and pork are the deals this week. T&amp;T broccoli at $1.79/lb is the lowest we&rsquo;ve logged, and Save On pork tenderloin at $3.97/lb is too. Safeway ground beef at $4.99/lb covers both the chili and the beef &amp; broccoli. Chicken prices are weak, so the Thai basil chicken uses bone-in thighs at a fair price. Cook whichever 2&ndash;3 you feel like.</p>
+  <p class="lead">This week&rsquo;s draft was picked automatically from recipes we&rsquo;ve saved whose main protein is on sale, plus one vegetarian dish and, when one matches a deal, one recipe we haven&rsquo;t tried yet.</p>
 
   <details class="recipe">
-    <summary><h3>Instant Pot Beef &amp; Kidney Bean Chili</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag batch">batch</span></summary>
-    <p class="leverages"><strong>Leverages</strong> &middot; Safeway regular ground beef, family size ($4.99/lb, close to our best; about 1&frac12; lb). Superstore No Name broth, 900 ml ($1.38) for the cup of stock. Kidney beans and crushed tomatoes are at regular price this week.</p>
+    <summary><h3>Black Bean Sweet Potato Enchiladas</h3><span class="tag new">new</span><span class="tag batch">batch</span><span class="tag veg">veg</span><span class="tag fod">&#9888;&#65039; FODMAP high</span></summary>
+    <p class="leverages"><strong>Vegetarian pick</strong> &middot; rotates weekly, sale or not</p>
     <div class="recipe-body">
-      <p class="meta">Serves 4&ndash;6 (2 people &times; 2&ndash;3 meals) &middot; ~15 min active &middot; ~45 min total &middot; Instant Pot, reheats excellently, freezes well</p>
-      <p class="source">Source: <a href="https://www.pressurecookrecipes.com/instant-pot-chili/" target="_blank" rel="noopener">Pressure Cook Recipes</a> &middot; 4.97&#9733; (691 ratings). Cooked and scored 5&#9733; by us &mdash; in the repo (<code>recipes/instant-pot-beef-kidney-bean-chili.md</code>). Followed as written.</p>
-      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (moderate):</strong> onion, garlic, and the kidney beans are the notable triggers here. Lighter option: swap the onion for the green tops of green onions and use garlic-infused oil in place of the minced garlic; keep the kidney bean portion modest per serving since beans are the harder trigger to substitute away.</p>
-      <h4>Chili</h4>
-      <ul>
-        <li>1&ndash;1&frac12; lb ground beef</li>
-        <li>1 medium onion, diced (or the green tops of 2&ndash;3 green onions &mdash; see FODMAP note)</li>
-        <li>4 garlic cloves, minced (or 1 tbsp garlic-infused oil &mdash; see FODMAP note)</li>
-        <li>2 cans (540 mL/19 oz each) red kidney beans, drained and rinsed</li>
-        <li>3 tbsp (49 g) tomato paste</li>
-        <li>1 can (28 oz) crushed tomatoes</li>
-        <li>1&ndash;2 tbsp (8&ndash;16 g) chili powder</li>
-        <li>1 tbsp (6 g) ground cumin</li>
-        <li>1 tsp (1 g) dried oregano</li>
-        <li>1 tbsp (15 mL) olive oil</li>
-        <li>1 tbsp (15 mL) apple cider vinegar, optional</li>
-        <li>Brown sugar, kosher salt, black pepper, to taste</li>
-      </ul>
-      <h4>Umami Stock Mixture</h4>
-      <ul>
-        <li>1 cup (250 mL) unsalted chicken stock</li>
-        <li>2 tbsp (30 mL) fish sauce</li>
-        <li>1 tbsp (15 mL) regular soy sauce</li>
-        <li>1 tsp (2.5 g) unsweetened cocoa powder</li>
-      </ul>
-      <p><em>Optional garnish:</em> lime wedges, sour cream, diced jalape&ntilde;o, green onions, shredded cheddar</p>
-      <h4>Equipment</h4>
-      <p>Instant Pot / electric pressure cooker, wooden spoon, measuring cup</p>
-      <h4>Steps</h4>
-      <ol>
-        <li>Season the ground beef with salt and pepper. Set the Instant Pot to Saut&eacute; (More/High). Add the olive oil, then brown the beef 5&ndash;7 min, breaking it up and stirring occasionally, until no longer pink. Transfer the beef to a bowl, reserving the juices left in the pot.</li>
-        <li>While the beef browns, whisk the chicken stock, fish sauce, soy sauce, and cocoa powder together in a measuring cup &mdash; this is the umami stock mixture.</li>
-        <li>With the pot still on Saut&eacute;, add the diced onion, garlic, cumin, chili powder, and oregano (or the FODMAP swaps). Saut&eacute; about 5 min, stirring, until fragrant and the onion has softened.</li>
-        <li>Pour in about &frac12; cup of the stock mixture and scrub the bottom of the pot firmly with a wooden spoon to release any browned bits &mdash; this deglazing step prevents a &ldquo;burn&rdquo; warning during pressure cooking.</li>
-        <li>Return the browned beef and its reserved juices to the pot along with the remaining stock mixture. Stir in the drained kidney beans. Spoon the tomato paste and crushed tomatoes on top <strong>without stirring them in</strong> &mdash; this insulating layer also helps avoid a burn warning.</li>
-        <li>Close and lock the lid, and set the vent knob to sealing. Cook at high pressure for 10 min, then let the pressure release naturally (don't quick-release).</li>
-        <li>Once the pin drops and the lid is safe to open, stir the chili together. If it's thinner than you like, simmer uncovered on Saut&eacute; for a few minutes to reduce. Season to taste with brown sugar, salt, and pepper, and stir in the apple cider vinegar if using.</li>
-        <li>Ladle into bowls and serve with your choice of lime, sour cream, diced jalape&ntilde;o, green onions, or shredded cheddar.</li>
-      </ol>
-      <p class="safety"><strong>Safety:</strong> ground beef must reach a minimum internal temperature of 160&deg;F/71&deg;C. The pressure-cook step (10 min at high pressure, plus natural release) takes the beef and beans well past that point &mdash; doneness is confirmed by the beef being fully cooked through with no pink before it even goes into the pot.</p>
-      <h4>Storage</h4>
-      <p>Refrigerate up to 4&ndash;5 days, or freeze up to 3 months. Reheat on the stovetop over medium-low heat, stirring occasionally, about 5 min, or microwave covered 2&ndash;3 min, stirring halfway through.</p>
-    </div>
-  </details>
-
-
-  <details class="recipe">
-    <summary><h3>Thai Chilli Basil Chicken</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag batch">batch</span></summary>
-    <p class="leverages"><strong>Leverages</strong> &middot; Safeway air-chilled bone-in chicken thighs, family size ($4.99/lb, a fair price, not a standout). Buy about 2&frac14; lb and debone them to get the ~1&frac12; lb of meat for a tripled batch. Thai basil is at T&amp;T at regular price. Use Save On green onions.</p>
-    <div class="recipe-body">
-      <p class="meta">Tripled: serves 6 &middot; ~20 min active (incl. deboning) &middot; ~25 min total &middot; reheats well as a stir-fry over rice</p>
-      <p class="source">Source: <a href="https://www.recipetineats.com/thai-basil-chicken-stir-fry/" target="_blank" rel="noopener">RecipeTin Eats</a> &middot; 4.93&#9733; (163 ratings). Cooked and scored 5&#9733; by us &mdash; in the repo (<code>recipes/thai-basil-chicken-stir-fry.md</code>). Followed as written, tripled.</p>
-      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (moderate):</strong> the garlic plus the white of the green onion carry fructans (green tops are fine). Lighter option: use garlic-infused oil in place of some of the cooking oil and only the green onion tops.</p>
-      <h4>Ingredients (tripled)</h4>
-      <ul>
-        <li>675 g (about 1&frac12; lb) skinless, boneless chicken thigh, cut into bite-size pieces (from ~2&frac14; lb bone-in)</li>
-        <li>3 green onions, cut into 4 cm (2") lengths</li>
-        <li>3 cups Thai basil leaves, loosely packed (Holy Basil if available)</li>
-        <li>6 large garlic cloves, finely chopped</li>
-        <li>3 bird&rsquo;s eye or Thai chillies, deseeded and finely chopped</li>
-        <li>4&frac12; tbsp oil (peanut, vegetable, or canola)</li>
-        <li><em>Sauce:</em> 2 tbsp oyster sauce, 1 tbsp light soy sauce, 1 tbsp dark soy sauce, 1 tbsp sugar, 6 tbsp water</li>
-        <li>Steamed jasmine rice, to serve</li>
-      </ul>
-      <h4>Equipment</h4>
-      <p>Wok or large frying pan, small bowl for sauce, sharp knife and cutting board for deboning</p>
-      <h4>Steps</h4>
-      <ol>
-        <li><strong>Debone the thighs.</strong> Pull off the skin. Turn each thigh skin-side down and cut along both sides of the bone, then scrape under it and lift it out. Cut the meat into bite-size pieces.</li>
-        <li>Combine the sauce ingredients in a small bowl; set aside.</li>
-        <li>Cook in <strong>two or three rounds</strong> so the wok isn&rsquo;t crowded (a crowded pan steams the chicken instead of searing it). For each round, heat a share of the oil over high heat until it shimmers.</li>
-        <li>Add that round&rsquo;s garlic and chilli; stir constantly 10 sec until fragrant &mdash; don&rsquo;t let the garlic brown.</li>
-        <li>Add the white part of the green onion and the chicken; stir-fry ~2 min until cooked through (no pink, juices run clear).</li>
-        <li>Add that round&rsquo;s share of the sauce; cook ~1 min until it reduces to a thick, glossy coating.</li>
-        <li>Toss in the green onion tops and basil; stir just until the basil wilts, 15&ndash;20 sec.</li>
-        <li>Serve immediately over jasmine rice.</li>
-      </ol>
-      <p class="safety"><strong>Safety:</strong> chicken to 165&deg;F/74&deg;C &mdash; at this small dice, 2 min of high heat is enough; check for no pink.</p>
-      <h4>Storage</h4>
-      <p>Fridge up to 3&ndash;4 days. Reheat in a hot pan or microwave covered 1&ndash;2 min; the basil darkens slightly but flavor holds.</p>
+<p class="meta">Serves 5 (10 enchiladas) · ~30 min active · ~1 hr 30 min total · Reheats well, can be assembled ahead or frozen unbaked · <strong>Vegetarian</strong></p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://cookieandkate.com/black-bean-sweet-potato-enchiladas/">Black Bean Sweet Potato Enchiladas, Cookie and Kate</a> — <strong>4.9★ from 588 ratings</strong>.</p>
+<div class="modnote"><p>Added 2026-12-14 to the vegetarian pool (not yet cooked). Corn tortillas are naturally wheat-free.</p>
+</div>
+<p class="fodmap-flag">&#9888;&#65039; FODMAP flag: high — black beans, sweet potato (large portions), garlic and red onion. Lighter option: skip the garlic and red onion garnish.</p>
+<h4>Ingredients</h4>
+<p><strong>Filling:</strong>
+- 1¼ lb (570 g) sweet potatoes (2 small-medium)
+- 1 can (15 oz / 398 ml) black beans, rinsed and drained
+- 1 cup (4 oz) grated Monterey Jack
+- ½ cup (2 oz) crumbled feta
+- 2 small cans (4 oz / 127 ml each) diced green chiles
+- 1 medium jalapeño, seeded and minced
+- 2 garlic cloves, minced
+- 2 tbsp lime juice
+- ½ tsp ground cumin
+- ½ tsp chili powder
+- ¼ tsp cayenne (optional)
+- ¼ tsp salt, plus more to taste
+- Black pepper</p>
+<p><strong>Assembly and topping:</strong>
+- 2 cups (16 oz / 470 ml) mild salsa verde, divided
+- 10 corn tortillas
+- 1 cup (4 oz) grated Monterey Jack
+- 2 tbsp sour cream whisked with 1 tbsp water
+- ¼ cup chopped red onion
+- ¼ cup chopped cilantro</p>
+<h4>Equipment</h4>
+<p>Baking sheet, parchment, 9×13" baking dish, mixing bowl, fork or masher, clean kitchen towel</p>
+<h4>Steps</h4>
+<ol>
+<li><strong>Roast the sweet potatoes.</strong> Heat the oven to 400°F (204°C) and line a baking sheet with parchment. Halve the sweet potatoes lengthwise, rub the cut sides with a little oil and lay them cut-side down. Roast 30–35 minutes, until a fork slides into the thickest part easily. Leave the oven on.</li>
+<li><strong>Start the filling.</strong> Spread about ½ cup salsa verde over the bottom of the baking dish. In a bowl, stir together everything else in the filling list.</li>
+<li><strong>Mash.</strong> When the potatoes are cool enough to touch, scoop the flesh out of the skins and mash it lightly. Stir it into the filling. Taste and add a pinch more salt if needed.</li>
+<li><strong>Warm the tortillas.</strong> Heat them a few at a time in a dry skillet or the microwave until soft and bendy, then keep them wrapped in a towel. Cold tortillas crack when rolled.</li>
+<li><strong>Roll.</strong> Spoon about ½ cup filling in a line down each tortilla, roll it up snugly and set it seam-side down in the dish. Pack them in side by side.</li>
+<li><strong>Bake.</strong> Pour the rest of the salsa verde over the top and scatter the cheese. Bake 25–35 minutes, until the sauce bubbles around the edges and the cheese has golden spots.</li>
+<li><strong>Finish.</strong> Cool 5 minutes. Drizzle with the thinned sour cream and scatter red onion and cilantro.</li>
+</ol>
+<h4>Safety Note</h4>
+<p>No meat. Reheat leftovers until hot in the centre.</p>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 4 days. They taste even better the next day. Microwave 2 enchiladas covered 1½–2 minutes. To freeze, assemble without baking, freeze, thaw overnight in the fridge and bake as above.</p>
     </div>
   </details>
 
   <details class="recipe">
-    <summary><h3>Ground Beef and Broccoli</h3><span class="tag new">new</span><span class="tag batch">batch</span></summary>
-    <p class="leverages"><strong>Leverages</strong> &middot; Safeway regular ground beef, family size ($4.99/lb, about 2 lb). T&amp;T crown broccoli ($1.79/lb <span class="star">&starf;</span>, our best broccoli price; about 1&frac12; lb gives the 6 cups of florets). Garnish with Save On green onions.</p>
+    <summary><h3>Classic Smash Burgers</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag fresh">fresh-only</span><span class="tag fod">&#9888;&#65039; FODMAP high</span></summary>
+    <p class="leverages"><strong>Leverages</strong> &middot; Safeway Fresh Regular Ground Beef ($4.99/lb) &middot; at or near the lowest logged ($4.88/lb)</p>
     <div class="recipe-body">
-      <p class="meta">Doubled: serves 8 (2 dinners + 6 lunches) &middot; ~10 min prep &middot; ~20 min cook &middot; reheats well over rice</p>
-      <p class="source">Source: <a href="https://thecozycook.com/ground-beef-and-broccoli/" target="_blank" rel="noopener">The Cozy Cook &mdash; Ground Beef and Broccoli</a> &middot; 4.96&#9733; (174 ratings). Followed as written, with every quantity doubled.</p>
-      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (high):</strong> a whole diced yellow onion, 2 garlic cloves and honey in each batch. Lighter option: replace the onion with the green tops of a bunch of green onions, cook the beef in garlic-infused oil instead of adding garlic to the sauce, and use maple syrup instead of honey.</p>
-      <h4>Main</h4>
-      <ul>
-        <li>2 tbsp peanut oil (or vegetable or olive oil)</li>
-        <li>6 cups broccoli florets (about 1&frac12; lb crowns), washed and patted dry</li>
-        <li>2 lb ground beef</li>
-        <li>2 yellow onions, diced</li>
-        <li>2 red bell peppers, sliced</li>
-        <li>Salt and white pepper, to taste</li>
-      </ul>
-      <h4>Sauce</h4>
-      <ul>
-        <li>4 tbsp cornstarch shaken with 4 tbsp cold water (the slurry)</li>
-        <li>2 cups beef broth</li>
-        <li>&frac12; cup soy sauce</li>
-        <li>6 tbsp packed brown sugar</li>
-        <li>2&ndash;4 tbsp honey (start with 2)</li>
-        <li>4 cloves garlic, minced</li>
-        <li>1 tsp ground ginger</li>
-        <li>2 tsp toasted sesame oil</li>
-      </ul>
-      <p><em>To serve:</em> about 6 cups cooked jasmine rice; sliced green onions</p>
-      <h4>Equipment</h4>
-      <p>Large deep skillet or wok (12&Prime; or bigger &mdash; if yours is smaller, cook the beef in two rounds), small jar with a lid for the slurry, mixing bowl, slotted spoon or spatula</p>
-      <h4>Steps</h4>
-      <ol>
-        <li><strong>Prep first.</strong> Shake the cornstarch and cold water together in a covered jar and set it aside. In a bowl, whisk the broth, soy sauce, brown sugar, 2 tbsp honey, garlic, ground ginger and sesame oil. Taste at the end to decide on extra honey.</li>
-        <li><strong>Broccoli (4&ndash;5 min).</strong> Heat the oil over medium until it shimmers (the surface looks wavy). Add the broccoli and stir now and then until it turns bright green and just slightly soft &mdash; a fork goes in with a little resistance. Move it to a plate.</li>
-        <li><strong>Beef (about 10 min).</strong> Turn the heat to medium-high. Add the beef and onion, season with salt and white pepper, and break the beef into small crumbles as it cooks. It&rsquo;s done when no pink remains and the onion is soft and see-through. Tilt the pan and spoon off the fat (regular ground beef gives off a fair amount). Add the bell pepper and cook 1 minute.</li>
-        <li><strong>Sauce (about 5 min).</strong> Pour in the sauce and bring it to a boil (big, constant bubbles), then let it simmer 2&ndash;3 minutes. Shake the slurry again, then stir it in slowly. Let it bubble gently until it turns glossy and thick enough to coat a spoon.</li>
-        <li><strong>Finish (1&ndash;2 min).</strong> Lower the heat, return the broccoli, and stir until it&rsquo;s hot again. Taste and add more honey if you like it sweeter. Serve over rice with green onions.</li>
-      </ol>
-      <p class="safety"><strong>Safety:</strong> ground beef must reach at least 160&deg;F/71&deg;C. Without a thermometer: no pink anywhere in the crumbles and the juices run clear.</p>
-      <h4>Storage</h4>
-      <p>Refrigerate in airtight containers up to 3 days, or freeze up to 3 months (the source says it freezes well). The source gives no reheating steps, so this is general advice: microwave covered 2&ndash;3 minutes, stirring halfway, with a splash of water if the sauce has thickened. Keep the rice in its own container or under the beef so the broccoli doesn&rsquo;t go soggy.</p>
+<p class="meta">Serves 4 double-patty burgers (2 people × 2 burgers) · ~18 min active · ~30 min total · Best eaten fresh — not a reheat/transport dish</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://natashaskitchen.com/smash-burger-recipe/">Smash Burger Recipe, Natasha's Kitchen</a> — <strong>4.98★ from 325 ratings</strong>.</p>
+<div class="modnote"><p>⚠️ <strong>FODMAP flag (high):</strong> the red onion topping and the wheat bun are the notable triggers here. <strong>To lighten it yourself:</strong> swap the red onion for pickled onion in a small amount or the green tops of green onions, and swap the brioche bun for a gluten-free bun or a lettuce wrap. Garlic powder in the patty seasoning is optional and can be omitted.</p>
+</div>
+<h4>Ingredients</h4>
+<p><strong>Patties:</strong>
+- 1½ lb ground beef (80/20), divided into 8 portions (~3 oz each)
+- Salt, to taste
+- Black pepper, to taste
+- Garlic powder, optional (see FODMAP note)
+- 4 slices medium cheddar cheese</p>
+<p><strong>Sauce:</strong>
+- ⅓ cup mayonnaise
+- 1 tsp yellow mustard</p>
+<p><strong>Toppings:</strong>
+- 4 burger buns (brioche recommended)
+- 2 cups shredded iceberg lettuce
+- 1 large tomato, sliced
+- ½ red onion, thinly sliced (see FODMAP note)
+- 2 dill pickles, cut into 12 slices total</p>
+<h4>Equipment</h4>
+<p>Griddle or cast-iron skillet, burger press (or a sturdy flat-bottomed object), parchment paper squares, metal spatula, mixing bowl</p>
+<h4>Steps</h4>
+<ol>
+<li>Divide the ground beef into 8 equal portions (~3 oz each) and roll into loose balls. Cover and refrigerate until ready to cook — keeping the beef cold helps it hold together while smashing.</li>
+<li>Stir the mayonnaise and mustard together in a small bowl for the sauce; set aside.</li>
+<li>Prep all toppings ahead of time: shred the lettuce, slice the tomato, thinly slice the onion, and slice the pickles.</li>
+<li>Butter the cut sides of the buns and toast over medium heat in a dry skillet until golden brown, 1–2 minutes. Set aside.</li>
+<li>Heat the griddle or skillet over medium-high heat until visibly hot (a drop of water should sizzle and evaporate almost instantly). Place 2–4 beef balls on the hot surface, spaced apart. Immediately lay a square of parchment paper over each ball and firmly press down with a burger press (or a flat, heavy object) to smash into a thin patty, about ¼-inch thick.</li>
+<li>Peel off the parchment. Season the exposed side with salt, pepper, and garlic powder if using. Add ½ tsp of the mayo-mustard sauce on top. Cook undisturbed for about 2 minutes, until the bottom is deeply browned and crisp at the edges — you'll see the edges turn dark and lacy.</li>
+<li>Flip each patty and cook 1 minute more. Top half of the patties with a slice of cheddar, then stack the other patty on top (cheese side in) so each burger is a double patty with melted cheese in the middle.</li>
+<li>Assemble: spread sauce on the bottom bun, then layer pickles, lettuce, tomato, and onion. Add the double patty stack and the top bun.</li>
+</ol>
+<h4>Safety Note</h4>
+<p>Ground beef must reach a minimum internal temperature of 160°F/71°C. Smash-cooked patties are thin and cooked hot and fast, so by the time both sides are well-browned they're reliably past this point — texture (firm, no pink) is the practical doneness cue since patties are too thin to probe reliably.</p>
+<h4>Storage &amp; Reheat</h4>
+<p>Best assembled and eaten immediately — this isn't a leftovers or lunch-transport dish (crispy patty, soft bun, fresh toppings). If you do have leftover cooked patties, store them separately from the buns/toppings in the fridge up to 2 days and reheat in a hot dry skillet, ~1 minute per side, then rebuild the burger fresh.</p>
     </div>
   </details>
 
   <details class="recipe">
-    <summary><h3>Garlic Herb Roasted Pork Tenderloin</h3><span class="tag new">new</span><span class="tag batch">batch</span></summary>
-    <p class="leverages"><strong>Leverages</strong> &middot; Save On fresh whole pork tenderloin ($3.97/lb <span class="star">&starf;</span>, our best tenderloin price). Buy two tenderloins (about 1&frac12; lb total) for the recipe as written. Good with roasted Save On russets ($4.99 for 10 lb) or rice.</p>
+    <summary><h3>Garlic Herb Baked Cod</h3><span class="tag new">new pick</span><span class="tag fresh">fresh-only</span><span class="tag fod">&#9888;&#65039; FODMAP moderate</span></summary>
+    <p class="leverages"><strong>Leverages</strong> &middot; Superstore Basa Fillets, 908 g ($8.00) (stand-in cut) &middot; at or near the lowest logged ($4.00/lb)</p>
     <div class="recipe-body">
-      <p class="meta">Serves 6 &middot; ~10 min active &middot; ~30 min total &middot; sear-then-roast, reheats gently with a splash of broth</p>
-      <p class="source">Source: <a href="https://natashaskitchen.com/roasted-pork-tenderloin-recipe/" target="_blank" rel="noopener">Roasted Pork Tenderloin, Natasha's Kitchen</a> &middot; 4.96&#9733; (906 ratings). Back after sitting out 3 menus (first suggested Aug 3). Followed as written.</p>
-      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (moderate):</strong> 1 tsp garlic powder is a concentrated dose even spread across a whole tenderloin. Lighter option: brush the tenderloin with garlic-infused oil instead of using the powder, or halve it and lean on the Italian seasoning and coriander for flavor.</p>
-      <h4>Ingredients</h4>
-      <ul>
-        <li>1 tsp sea salt</li>
-        <li>&frac12; tsp freshly ground black pepper</li>
-        <li>1 tsp Italian seasoning</li>
-        <li>1 tsp garlic powder (see FODMAP note)</li>
-        <li>1 tsp ground coriander</li>
-        <li>2 tbsp olive oil (extra light), vegetable oil, or avocado oil, divided</li>
-        <li>1&frac12; lb pork tenderloin</li>
-      </ul>
-      <h4>Equipment</h4>
-      <p>Large oven-safe pan (cast iron skillet or Dutch oven), sharp knife, paper towels, small bowl, instant-read meat thermometer, cutting board</p>
-      <h4>Steps</h4>
-      <ol>
-        <li>Preheat the oven to 400&deg;F with the rack in the middle.</li>
-        <li>Trim any excess fat and silver skin from the tenderloin. Pat dry with paper towels, then pierce all over with a fork &mdash; this lets the seasoning penetrate without needing to marinate. Rub with 1 tbsp of the oil.</li>
-        <li>Mix the salt, pepper, Italian seasoning, garlic powder, and coriander in a small bowl. Apply the dry rub all over the tenderloin, pressing it on evenly with your hands.</li>
-        <li>Heat the remaining 1 tbsp oil in an oven-safe pan over medium-high heat. Brown the tenderloin on all sides, about 6 minutes total, turning every minute or so until it's evenly deep golden-brown &mdash; this crust is what carries the flavor, don't skip it.</li>
-        <li>Transfer the pan straight to the oven. Bake 13&ndash;15 minutes, flipping the tenderloin halfway through, until an instant-read thermometer at the thickest part reads at least 150&deg;F (see safety note).</li>
-        <li>Transfer to a cutting board and rest 5&ndash;10 minutes &mdash; this lets the juices redistribute instead of running out when sliced. Slice into medallions and serve.</li>
-      </ol>
-      <p class="safety"><strong>Safety:</strong> the USDA minimum for pork is 145&deg;F/63&deg;C with a 3-minute rest. This recipe intentionally targets a slightly higher pull temperature of at least 150&deg;F for a firmer, extra-juicy texture &mdash; a home-cooking preference, not a safety requirement. Either target is safe; use a thermometer rather than guessing since tenderloin thickness varies.</p>
-      <h4>Storage</h4>
-      <p>Cool to room temperature, then refrigerate in an airtight container or wrapped in foil up to 3&ndash;4 days. Freezes well up to 2&ndash;3 months (thaw overnight before reheating). Reheat gently in the oven or on the stovetop with a splash of broth to keep it from drying out.</p>
+<p class="meta">Serves 4 (2 people × 2 dinners) · ~10 min active · ~25 min total · Fresh-only dinner (fish smells in an office microwave)</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://downshiftology.com/recipes/baked-cod/">Garlic Herb Baked Cod, Downshiftology</a> — <strong>4.97★ from 245 ratings</strong>.</p>
+<div class="modnote"><p>Added 2026-12-14 to the deal-gap pool (not yet cooked). Works with any mild white fish fillet — basa, tilapia, sole or haddock (thin fillets like sole need only 8–10 minutes). Frozen fillets: thaw overnight in the fridge and pat very dry.</p>
+<p>⚠️ <strong>FODMAP flag (moderate):</strong> 3 garlic cloves. <strong>To lighten it yourself:</strong> use 1 tbsp garlic-infused oil in place of the olive oil and garlic, and add chopped chives with the parsley.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>4 cod fillets, about 6 oz each (or other white fish)</li>
+<li>3 tbsp butter, softened</li>
+<li>1 tbsp extra virgin olive oil</li>
+<li>3 garlic cloves, minced</li>
+<li>2 tbsp fresh parsley, finely chopped (or chives, thyme or other fresh herbs)</li>
+<li>½ tsp paprika</li>
+<li>1 lemon, thinly sliced</li>
+<li>Salt and black pepper</li>
+<li>To serve: rice or potatoes and a green vegetable</li>
+</ul>
+<h4>Equipment</h4>
+<p>Baking dish, small bowl, paper towels</p>
+<h4>Steps</h4>
+<ol>
+<li>Heat the oven to 400°F / 200°C.</li>
+<li>Pat the fillets dry with paper towels and season lightly with salt and pepper.</li>
+<li>In a small bowl, mash together the butter, olive oil, garlic, herbs, paprika and a pinch of salt and pepper.</li>
+<li>Lay a few lemon slices in the baking dish, set the fillets on top, and spread the butter mixture over each fillet. Put the remaining lemon slices on top.</li>
+<li>Bake 13–15 minutes, until the fish is opaque all the way through and flakes easily with a fork.</li>
+<li>Spoon the buttery pan juices over the fish and serve.</li>
+</ol>
+<h4>Safety Note</h4>
+<p>Fish is done at 145°F / 63°C — opaque in the centre and flaking easily.</p>
+<h4>Storage &amp; Reheat</h4>
+<p>Best eaten fresh. Leftovers keep 2 days in the fridge; reheat gently, covered, at 300°F in the oven for about 10 minutes rather than microwaving.</p>
     </div>
   </details>
 
   <details class="recipe">
-    <summary><h3>Pan Fried Sesame Tofu with Broccoli</h3><span class="tag new">new</span><span class="tag batch">batch</span><span class="tag veg">veg</span></summary>
-    <p class="leverages"><strong>Leverages</strong> &middot; T&amp;T traditional tofu, 700 g ($2.77, cheapest tofu per gram we&rsquo;ve logged). T&amp;T crown broccoli ($1.79/lb <span class="star">&starf;</span>, about 1 lb). Save On green onions.</p>
+    <summary><h3>Garlic Herb Roasted Pork Tenderloin</h3><span class="tag new">new</span><span class="tag batch">batch</span><span class="tag fod">&#9888;&#65039; FODMAP moderate</span></summary>
+    <p class="leverages"><strong>Leverages</strong> &middot; Save On Foods Pork Tenderloin ($3.97/lb) &middot; at or near the lowest logged ($3.97/lb)</p>
     <div class="recipe-body">
-      <p class="meta">Doubled: serves about 5 &middot; ~45 min hands-off tofu pressing &middot; ~15 min cooking &middot; reheats fine; the tofu softens a little</p>
-      <p class="source">Source: <a href="https://www.budgetbytes.com/pan-fried-sesame-tofu-with-broccoli/" target="_blank" rel="noopener">Budget Bytes &mdash; Pan Fried Sesame Tofu with Broccoli</a> &middot; 4.62&#9733; (206 ratings). Doubled for lunches.</p>
-      <p class="modnote"><strong>Modified from source:</strong> (1) uses fresh broccoli florets (this week&rsquo;s deal) instead of frozen. Fresh florets need a splash of water and 1&ndash;2 extra minutes to cook through. (2) The doubled recipe calls for about 800 g of tofu; one 700 g block is close enough. The tofu pieces will be a little more saucy.</p>
-      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (moderate):</strong> 4 garlic cloves in the doubled sauce plus the green onion whites. Lighter option: leave the garlic out of the sauce and fry the tofu in garlic-infused oil, and use only the green onion tops.</p>
-      <h4>Sauce</h4>
-      <ul>
-        <li>&frac12; cup soy sauce</li>
-        <li>4 tbsp water</li>
-        <li>2 tbsp toasted sesame oil</li>
-        <li>4 tbsp brown sugar</li>
-        <li>4 tbsp rice vinegar</li>
-        <li>2 tbsp grated fresh ginger</li>
-        <li>4 garlic cloves, minced</li>
-        <li>4 tbsp sesame seeds</li>
-        <li>2 tbsp cornstarch</li>
-      </ul>
-      <h4>Stir Fry</h4>
-      <ul>
-        <li>1 block (700 g) firm tofu</li>
-        <li>2 pinches of salt</li>
-        <li>4 tbsp cornstarch</li>
-        <li>4 tbsp neutral oil (vegetable, canola or peanut)</li>
-        <li>About 1 lb broccoli crowns, cut into bite-size florets</li>
-        <li>6&ndash;8 green onions, sliced</li>
-        <li>About 8 cups cooked jasmine rice, to serve</li>
-      </ul>
-      <h4>Equipment</h4>
-      <p>Large non-stick or cast-iron skillet (non-stick makes the tofu much less likely to stick), clean kitchen towels or paper towels, something heavy to press the tofu (a pot with a couple of cans in it), small bowl, slotted spatula</p>
-      <h4>Steps</h4>
-      <ol>
-        <li><strong>Press the tofu (at least 30 min).</strong> Wrap the block in a clean towel, set it on a plate, and put the heavy pot on top. Squeezing the water out is what lets it get crispy. Firm (not extra-firm) tofu benefits from the longer end, so give it 45 minutes if you can.</li>
-        <li><strong>Make the sauce.</strong> Whisk all the sauce ingredients together in a small bowl, including the cornstarch, until no lumps remain. Set it by the stove.</li>
-        <li><strong>Coat the tofu.</strong> Cut the pressed tofu into about &frac34;-inch cubes and pat them dry. Sprinkle with salt, then toss with the 4 tbsp cornstarch until every side has a thin, dusty coat.</li>
-        <li><strong>Fry the tofu (about 10 min).</strong> Heat the oil over medium-high until it shimmers. Add the tofu in one layer &mdash; work in two batches if it&rsquo;s crowded. Leave each side alone until it releases easily and is deep golden and crisp, then turn. Move the finished tofu to a plate.</li>
-        <li><strong>Cook the broccoli (3&ndash;5 min).</strong> Add the broccoli to the same pan with 2 tbsp water and stir-fry until it&rsquo;s bright green and a fork goes in with slight resistance.</li>
-        <li><strong>Thicken the sauce (1&ndash;2 min).</strong> Lower the heat to medium. Stir the sauce again (the cornstarch settles) and pour it in. Stir until it bubbles and turns glossy and thick.</li>
-        <li><strong>Finish.</strong> Turn off the heat, return the tofu, and toss gently to coat. Serve over rice with sliced green onions.</li>
-      </ol>
-      <p class="safety"><strong>Safety:</strong> no meat here. Tofu is ready to eat, so the only goal is crispness and a hot sauce.</p>
-      <h4>Storage</h4>
-      <p>The source says the sauce can be made ahead and kept in the fridge for about two weeks. The source has no leftover guidance, so this is general advice: refrigerate the finished dish up to 4 days. Microwave covered 1&frac12;&ndash;2 minutes, until hot. The tofu loses some crispness but keeps its flavour.</p>
+<p class="meta">Serves 6 (2 people × 3 meals, ~4 oz each) · ~15 min active · ~30 min total · Reheats fine sliced with a splash of liquid</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://natashaskitchen.com/roasted-pork-tenderloin-recipe/">Roasted Pork Tenderloin, Natasha's Kitchen</a> — <strong>4.96★ from 908 ratings</strong>.</p>
+<div class="modnote"><p>Moved into the repo 2026-12-14 from the Recommendation Tally in <code>MEAL_HISTORY.md</code> (suggested 3 times, last 2026-10-19, never cooked — count carried over as <code>times_suggested: 3</code>). Serve with rice and a roasted vegetable; slice leftovers for lunch bowls.</p>
+<p>⚠️ <strong>FODMAP flag (moderate):</strong> garlic powder in the rub. <strong>To lighten it yourself:</strong> leave out the garlic powder and sear in garlic-infused oil.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>1½ lb pork tenderloin (usually 1 large or 2 small)</li>
+<li>1 tsp sea salt</li>
+<li>½ tsp black pepper</li>
+<li>1 tsp Italian seasoning</li>
+<li>1 tsp garlic powder</li>
+<li>1 tsp ground coriander (skip if you don't have it)</li>
+<li>2 tbsp light olive oil or vegetable oil, divided</li>
+</ul>
+<h4>Equipment</h4>
+<p>Large oven-safe skillet (cast iron is ideal), fork, meat thermometer, cutting board</p>
+<h4>Steps</h4>
+<ol>
+<li>Heat the oven to 400°F with a rack in the middle.</li>
+<li>Trim off any fat and the thin, shiny silver skin (slide a sharp knife just under it). Pat the pork dry.</li>
+<li>Poke the pork all over with a fork and rub it with 1 tbsp oil.</li>
+<li>Mix the salt, pepper, Italian seasoning, garlic powder and coriander, and rub it evenly over the whole tenderloin.</li>
+<li>Heat the remaining 1 tbsp oil in the skillet over medium-high. Sear the pork on all sides until browned, about 6 minutes total.</li>
+<li>Move the skillet to the oven. Roast uncovered 13–15 minutes, flipping halfway, until the thickest part reads 145°F (the source pulls it at 150°F).</li>
+<li>Rest on a cutting board 5–10 minutes, then slice into ½-inch medallions.</li>
+</ol>
+<h4>Safety Note</h4>
+<p>Pork must reach 145°F / 63°C, then rest at least 3 minutes. A slightly pink centre at 145°F is safe and keeps it juicy.</p>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 4 days. Reheat slices covered in the microwave with 1 tbsp water or broth, 60–90 seconds, so they don't dry out.</p>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary><h3>Korean Ground Beef and Rice Bowls</h3><span class="tag new">new</span><span class="tag batch">batch</span><span class="tag fod">&#9888;&#65039; FODMAP moderate</span></summary>
+    <p class="leverages"><strong>Leverages</strong> &middot; Safeway Fresh Regular Ground Beef ($4.99/lb) &middot; at or near the lowest logged ($4.88/lb)</p>
+    <div class="recipe-body">
+<p class="meta">Serves 4 (2 people × 2 meals) · ~5 min active · ~20 min total · Reheats well, freezes well</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://therecipecritic.com/korean-ground-beef-rice-bowls">Korean Ground Beef and Rice Bowls, The Recipe Critic</a> — <strong>4.89★ from 734 ratings</strong>.</p>
+<div class="modnote"><p>Added 2026-12-14 to the deal-gap pool (not yet cooked; it was on the 2026-07-20 menu). Any ground meat on sale works — ground turkey and ground pork are popular swaps. Readers often double the sauce and stir in broccoli or frozen stir-fry vegetables to make it a fuller meal.</p>
+<p>⚠️ <strong>FODMAP flag (moderate):</strong> 3 garlic cloves. <strong>To lighten it yourself:</strong> brown the meat in 1 tbsp garlic-infused oil instead of adding garlic.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>1 lb lean ground beef (90% lean), or ground turkey/pork/chicken</li>
+<li>3 garlic cloves, minced</li>
+<li>¼ cup packed brown sugar (readers often use less)</li>
+<li>¼ cup reduced-sodium soy sauce</li>
+<li>2 tsp sesame oil</li>
+<li>¼ tsp ground ginger (or 1 tsp grated fresh ginger)</li>
+<li>¼ tsp red pepper flakes</li>
+<li>¼ tsp black pepper</li>
+<li>2 cups hot cooked jasmine rice</li>
+<li>Sliced green onion and sesame seeds, to garnish</li>
+<li>Optional: 2–3 cups broccoli florets or frozen stir-fry vegetables</li>
+</ul>
+<h4>Equipment</h4>
+<p>Large skillet, small bowl</p>
+<h4>Steps</h4>
+<ol>
+<li>Put the skillet over medium heat. Add the beef and garlic and cook, breaking the meat into small crumbles, until no pink remains, about 6–8 minutes. Spoon off excess fat. (If adding vegetables, add them now and cook until tender-crisp.)</li>
+<li>In a small bowl, whisk the brown sugar, soy sauce, sesame oil, ginger, red pepper flakes and pepper.</li>
+<li>Pour the sauce over the beef and simmer 1–2 minutes so it soaks in.</li>
+<li>Serve over rice, topped with green onion and sesame seeds.</li>
+</ol>
+<h4>Safety Note</h4>
+<p>Ground beef, pork and turkey must reach 160°F / 71°C (ground turkey or chicken 165°F / 74°C) — cook until no pink remains.</p>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 4 days or freeze up to 3 months (cool completely first). Microwave covered with the rice 1½–2 minutes, stirring halfway.</p>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary><h3>Mexican Ground Beef Skillet</h3><span class="tag new">new</span><span class="tag batch">batch</span><span class="tag fod">&#9888;&#65039; FODMAP high</span></summary>
+    <p class="leverages"><strong>Leverages</strong> &middot; Safeway Fresh Regular Ground Beef ($4.99/lb) &middot; at or near the lowest logged ($4.88/lb)</p>
+    <div class="recipe-body">
+<p class="meta">Serves 6 (2 people × 3 meals) · ~10 min active · ~30 min total · Reheats well, freezes well (without the cheese)</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://fitfoodiefinds.com/mexican-ground-beef-skillet-recipe/">Mexican Ground Beef Skillet, Fit Foodie Finds</a> — <strong>4.91★ from 290 ratings</strong>.</p>
+<div class="modnote"><p>Moved into the repo 2026-12-14 from the Recommendation Tally in <code>MEAL_HISTORY.md</code> (suggested once, 2026-07-27, never cooked — count carried over as <code>times_suggested: 1</code>). One skillet: beef, peppers, beans and rice all cook together. The source uses <strong>quick-cooking</strong> rice; with regular jasmine rice, add ½ cup extra broth and simmer about 20 minutes. Any ground meat on sale works.</p>
+<p>⚠️ <strong>FODMAP flag (high):</strong> black beans, onion and garlic, plus taco seasoning. <strong>To lighten it yourself:</strong> use half the beans, swap the onion for green onion tops and the garlic for garlic-infused oil, and use a homemade taco seasoning without onion/garlic powder.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>1 tbsp olive oil</li>
+<li>1 tbsp minced garlic</li>
+<li>½ medium yellow onion, minced</li>
+<li>2 large bell peppers, diced</li>
+<li>1 lb ground beef (85% lean), or ground turkey / pork / chicken</li>
+<li>3 tbsp taco seasoning</li>
+<li>½ cup tomato sauce</li>
+<li>2 tbsp canned diced green chiles</li>
+<li>1 can (15 oz) black beans, drained and rinsed</li>
+<li>1 cup quick-cooking rice (white or brown) — see note for regular rice</li>
+<li>1½ cups beef broth</li>
+<li>½ cup shredded Mexican-blend or cheddar cheese</li>
+<li>Optional toppings: tortilla chips, avocado, salsa, cilantro, lime</li>
+</ul>
+<h4>Equipment</h4>
+<p>Large deep skillet with a lid (or a Dutch oven)</p>
+<h4>Steps</h4>
+<ol>
+<li>Heat the oil in a large skillet over medium-high heat. Add the garlic, onion and peppers and cook 3–5 minutes until the onion softens.</li>
+<li>Push the vegetables to the side. Add the beef and cook 7–9 minutes, breaking it up, until browned with no pink left. Stir it into the vegetables (no need to drain).</li>
+<li>Stir in the taco seasoning, tomato sauce, green chiles and beans; cook 1–2 minutes.</li>
+<li>Stir in the rice and broth and bring to a boil.</li>
+<li>Turn to low, cover, and simmer 15–20 minutes until the rice is tender and has soaked up most of the liquid.</li>
+<li>Sprinkle the cheese over the top, cover for a minute or two until melted, and serve with toppings.</li>
+</ol>
+<h4>Safety Note</h4>
+<p>Ground beef must reach 160°F / 71°C (ground turkey or chicken 165°F / 74°C) — cook until no pink remains.</p>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate 3–4 days. To freeze (up to 3 months), leave the cheese off and cool completely first. Microwave covered with a splash of water, 2 minutes, stirring halfway.</p>
+    </div>
+  </details>
+
+</section>
+
+<section id="sides">
+  <p class="eyebrow">Get your veggies</p>
+  <h2>Sides</h2>
+  <p class="lead">Easy vegetable sides to pair with any recipe above &mdash; mostly bagged frozen veg. Ones with a vegetable on sale this week come first.</p>
+
+  <details class="recipe">
+    <summary><h3>Honey Garlic Butter Roasted Carrots</h3><span class="tag new">new</span><span class="tag veg">fresh veg</span><span class="tag fod">&#9888;&#65039; FODMAP moderate</span></summary>
+    <p class="leverages"><strong>On sale</strong> &middot; Save On Foods Organic Carrots ($3.99)</p>
+    <div class="recipe-body">
+<p class="meta">Serves 6 · ~10 min active · ~35 min total</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://diethood.com/honey-garlic-butter-roasted-carrots-recipe">Honey Garlic Butter Roasted Carrots, Diethood</a> — <strong>4.75★ from 125 ratings</strong>.</p>
+<div class="modnote"><p>Added 2026-12-14 to the veggie-side pool (not yet cooked). Carrots are cheap and often on sale in 3–5 lb bags. Frozen sliced carrots also work: roast them from frozen at 450°F for 20–25 minutes, then toss with the warm honey-garlic butter.</p>
+<p>⚠️ <strong>FODMAP flag (moderate):</strong> honey and 4 garlic cloves. <strong>To lighten it yourself:</strong> use maple syrup instead of honey and cook the butter with 1 tbsp garlic-infused oil instead of garlic.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>2 lb carrots, cut on the diagonal into 2–3-inch pieces</li>
+<li>5 tbsp butter</li>
+<li>4 garlic cloves, minced</li>
+<li>2 tbsp honey (or maple syrup)</li>
+<li>¼ tsp salt, or to taste</li>
+<li>¼ tsp black pepper</li>
+<li>Chopped parsley, to garnish</li>
+</ul>
+<h4>Steps</h4>
+<ol>
+<li>Heat the oven to 425°F and grease a rimmed baking sheet.</li>
+<li>Melt the butter in a large skillet over medium heat. Add the garlic and cook about 3 minutes, stirring, until lightly golden — don't let it burn.</li>
+<li>Off the heat, stir in the honey.</li>
+<li>Toss the carrots in the honey-garlic butter (right in the skillet or in a bowl) and season with salt and pepper.</li>
+<li>Spread in one layer and bake 22–25 minutes until browned and tender. Taste, adjust, and sprinkle with parsley.</li>
+</ol>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 4 days. Microwave covered 1–1½ minutes.</p>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary><h3>Oven Roasted Vegetables</h3><span class="tag new">new</span><span class="tag veg">fresh veg</span><span class="tag fod">&#9888;&#65039; FODMAP moderate</span></summary>
+    <p class="leverages"><strong>On sale</strong> &middot; Safeway Orange, Purple or White-Fleshed Sweet Potatoes ($1.99/lb)</p>
+    <div class="recipe-body">
+<p class="meta">Serves 6 · ~20 min active · ~45 min total · Makes a big tray — good with any main</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.wellplated.com/oven-roasted-vegetables/">Oven Roasted Vegetables, Well Plated</a> — <strong>4.80★ from 367 ratings</strong>.</p>
+<div class="modnote"><p>Added 2026-12-14 to the veggie-side pool (not yet cooked). A two-pan tray of whatever fresh vegetables are cheapest that week. Swap in cauliflower or Brussels sprouts for the broccoli. Keeps 5 days, so it doubles as lunch-bowl veg.</p>
+<p>⚠️ <strong>FODMAP flag (moderate):</strong> red onion, garlic powder and broccoli. <strong>To lighten it yourself:</strong> leave out the onion and garlic powder; swap the broccoli for extra zucchini or green beans.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>2 bell peppers, cut in 1-inch pieces</li>
+<li>2 medium zucchini, cut in ½-inch pieces</li>
+<li>1 small sweet potato, cut in ¾-inch pieces</li>
+<li>1 small red onion, cut in 1-inch pieces</li>
+<li>1 small head broccoli, cut in florets</li>
+<li>3 tbsp olive oil</li>
+<li>1 tbsp Dijon mustard (or another 1 tbsp oil)</li>
+<li>2 tsp Italian seasoning</li>
+<li>1 tsp kosher salt</li>
+<li>½ tsp garlic powder</li>
+<li>½ tsp black pepper</li>
+<li>3 tbsp grated Parmesan (optional)</li>
+</ul>
+<h4>Steps</h4>
+<ol>
+<li>Put racks in the upper and lower thirds and heat the oven to 400°F. Spray two large rimmed baking sheets.</li>
+<li>In a big bowl, toss all the vegetables with the oil and mustard, then the Italian seasoning, salt, garlic powder and pepper. Make sure the broccoli gets coated.</li>
+<li>Divide between the two pans in single layers.</li>
+<li>Roast 25–35 minutes, tossing and swapping the pans halfway, until browned at the edges and tender.</li>
+<li>Sprinkle with Parmesan if using.</li>
+</ol>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 5 days or freeze up to 3 months. Reheat in a 400°F oven or microwave.</p>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary><h3>Parmesan Roasted Frozen Green Beans</h3><span class="tag new">new</span><span class="tag veg">frozen veg</span><span class="tag fod">&#9888;&#65039; FODMAP moderate</span></summary>
+    <p class="leverages"><strong>On sale</strong> &middot; T&amp;T Supermarket Green Beans ($2.88/lb)</p>
+    <div class="recipe-body">
+<p class="meta">Serves 6 · ~5 min active · ~45 min total · Straight from the freezer — no thawing</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://buildyourbite.com/roasted-frozen-green-beans/">Parmesan Roasted Frozen Green Beans, Build Your Bite</a> — <strong>4.43★ from 273 ratings</strong>.</p>
+<div class="modnote"><p>Added 2026-12-14 to the veggie-side pool (not yet cooked). Frozen cut green beans roasted hot with a Parmesan crust. Cooking time depends on your oven — keep going until the edges are as crisp as you like.</p>
+<p>⚠️ <strong>FODMAP flag (moderate):</strong> garlic powder and onion powder. <strong>To lighten it yourself:</strong> skip both powders and roast with 1 tbsp garlic-infused oil in place of half the olive oil.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>20 oz frozen cut green beans — do not thaw</li>
+<li>2 tbsp olive oil</li>
+<li>1 tsp salt</li>
+<li>1 tsp garlic powder</li>
+<li>½ tsp onion powder</li>
+<li>Black pepper (optional)</li>
+<li>1 cup grated Parmesan</li>
+</ul>
+<h4>Steps</h4>
+<ol>
+<li>Heat the oven to 450°F. Leave the beans in the freezer until it's hot.</li>
+<li>On a large rimmed baking sheet (or in a bowl), toss the frozen beans with the oil, then the salt, garlic powder, onion powder and pepper.</li>
+<li>Spread in one even layer and roast 15 minutes. Stir.</li>
+<li>Sprinkle the Parmesan evenly over the top (don't stir it in) and roast 15 minutes more. Stir.</li>
+<li>Roast 5–15 minutes longer, until the edges are crispy.</li>
+</ol>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 3 days. Re-crisp in a 400°F oven 5–8 minutes.</p>
     </div>
   </details>
 
@@ -1233,7 +1412,8 @@
   </div>
 </section>
 
-<footer>Personal Assistant / Meal Planning</footer>
+
+<footer>Meal Planning</footer>
 
 </div>
 
