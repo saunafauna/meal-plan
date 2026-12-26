@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week of December 28 — Meal Plan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B1%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f1f0e6;
+    --surface: #faf9f2;
+    --ink: #23281f;
+    --muted: #6b7062;
+    --accent: #a23b2e;
+    --accent-2: #b98a2e;
+    --veg: #4f7a3a;
+    --line: #dad6c8;
+    --shadow: rgba(35, 40, 31, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1f18;
+      --surface: #23281f;
+      --ink: #ece7d8;
+      --muted: #9ca08c;
+      --accent: #e07a62;
+      --accent-2: #e6b85c;
+      --veg: #8cc070;
+      --line: #34392c;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1b1f18;
+    --surface: #23281f;
+    --ink: #ece7d8;
+    --muted: #9ca08c;
+    --accent: #e07a62;
+    --accent-2: #e6b85c;
+    --veg: #8cc070;
+    --line: #34392c;
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+  :root[data-theme="light"] {
+    --bg: #f1f0e6;
+    --surface: #faf9f2;
+    --ink: #23281f;
+    --muted: #6b7062;
+    --accent: #a23b2e;
+    --accent-2: #b98a2e;
+    --veg: #4f7a3a;
+    --line: #dad6c8;
+    --shadow: rgba(35, 40, 31, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0 0 3rem;
+  }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 1.1rem; }
+
+  h1, h2, h3 {
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-weight: 400;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", "Cascadia Code", monospace; }
+
+  header.top {
+    padding: 1.6rem 0 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  header.top h1 { font-size: 1.6rem; color: var(--accent); }
+  header.top p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.92rem; }
+  header.top p.updated { font-size: 0.78rem; margin-top: 0.5rem; }
+
+  nav.pillnav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.pillnav .wrap {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.7rem 1.1rem;
+    overflow-x: auto;
+  }
+  nav.pillnav a {
+    flex: none;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+  }
+  nav.pillnav a:focus-visible, a:focus-visible, summary:focus-visible, label:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  section { padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin: 0 0 0.3rem;
+  }
+  section h2 { font-size: 1.3rem; margin-bottom: 0.9rem; }
+  section > p.lead { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.1rem; }
+
+  .store-group { margin-bottom: 1.4rem; }
+  .store-group h3 {
+    font-size: 1.02rem;
+    color: var(--accent);
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.5rem;
+  }
+  .store-note { font-size: 0.78rem; color: var(--muted); font-style: italic; margin: 0.35rem 0 0.2rem; }
+  .flyer-dates { list-style: none; padding: 0; margin: 0 0 1.1rem; color: var(--muted); font-size: 0.82rem; }
+  .flyer-dates li { padding: 0.12rem 0; }
+  .cat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0.6rem 0 0.25rem;
+  }
+  .item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .item:last-child { border-bottom: none; }
+  .item input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--accent);
+    flex: none;
+    margin-top: 0.15rem;
+  }
+  .item .name { flex: 1; font-size: 0.98rem; }
+  .item .price { color: var(--accent-2); font-size: 0.92rem; white-space: nowrap; }
+  .item .star { color: var(--accent); font-weight: 700; }
+  .item:has(input:checked) .name { color: var(--muted); text-decoration: line-through; }
+  .item .flag { font-size: 0.8rem; }
+
+  details.recipe {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 0.7rem;
+    box-shadow: 0 1px 2px var(--shadow);
+    overflow: hidden;
+  }
+  details.recipe summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.85rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  details.recipe summary::-webkit-details-marker { display: none; }
+  details.recipe summary::after {
+    content: "+";
+    margin-left: auto;
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+  }
+  details.recipe[open] summary::after { content: "\2212"; }
+  details.recipe summary h3 { font-size: 1.05rem; flex: 1 1 100%; }
+  .tag {
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    flex: none;
+  }
+  .tag.new { color: var(--accent); border-color: var(--accent); }
+  .tag.mbkk { color: var(--accent-2); border-color: var(--accent-2); }
+  .tag.batch { color: var(--muted); }
+  .tag.fresh { color: var(--muted); border-style: dashed; }
+  .tag.veg { color: var(--veg); border-color: var(--veg); }
+
+  .leverages {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0 1rem 0.4rem;
+    padding-bottom: 0.6rem;
+  }
+  .leverages strong { color: var(--accent-2); font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; font-size: 0.72rem; }
+
+  .recipe-body { padding: 0 1rem 1.1rem; font-size: 0.94rem; }
+  .recipe-body .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.8rem; }
+  .recipe-body a { color: var(--accent); }
+  .recipe-body .source { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.8rem; padding: 0.5rem 0.65rem; border-left: 3px solid var(--accent-2); background: color-mix(in srgb, var(--accent-2) 8%, transparent); }
+  .recipe-body .fodmap-flag { font-size: 0.85rem; margin-bottom: 0.8rem; padding: 0.5rem 0.65rem; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .recipe-body .modnote { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.8rem; padding: 0.5rem 0.65rem; border-left: 3px solid var(--line); }
+  .recipe-body h4 {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin: 0.9rem 0 0.4rem;
+  }
+  .recipe-body ul, .recipe-body ol { margin: 0; padding-left: 1.2rem; }
+  .recipe-body li { margin-bottom: 0.35rem; }
+  .safety {
+    margin-top: 0.7rem;
+    padding: 0.55rem 0.7rem;
+    border-left: 3px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    font-size: 0.88rem;
+  }
+
+  .fav-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.1rem;
+  }
+  .fav-count { font-size: 0.8rem; color: var(--muted); }
+  .fav-shuffle {
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .fav-shuffle:hover { border-color: var(--accent); color: var(--accent); }
+  .fav-shuffle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .fav-card[hidden] { display: none; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding-top: 1.4rem;
+  }
+  .draft-badge { display:inline-block; font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:0.2rem 0.55rem; margin-top:0.55rem; line-height:1.35; }
+  .heads-up { font-size:0.85rem; margin:0.55rem 0 0.4rem; padding:0.45rem 0.65rem; border-left:3px solid var(--accent-2); background:color-mix(in srgb, var(--accent-2) 10%, transparent); }
+  .tag.fod { color:var(--accent); border-color:var(--accent); }
+  .item .pl { font-size:0.72rem; color:var(--muted); white-space:nowrap; }
+  .item .fod { font-size:0.72rem; color:var(--accent); white-space:nowrap; }
+  .unused { font-size:0.88rem; color:var(--muted); margin:0.4rem 0 1rem; }
+  .unused ul { margin:0.3rem 0 0; padding-left:1.1rem; }
+
+
+
+
+
+
+</style>
+</head>
+<body data-draft="auto">
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Meal Plan &middot; 2 people</p>
+    <h1>Week of December 28</h1>
+    <p class="updated" id="page-updated" data-updated="2026-12-26">Updated today</p>
+    <p class="draft-badge">Auto draft &middot; picked by rules from this week&rsquo;s deals</p>
+
+  </header>
+</div>
+
+<nav class="pillnav">
+  <div class="wrap">
+    <a href="#deals">Shopping</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#sides">Sides</a>
+    <a href="#favorites">Favorites</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section id="deals">
+  <p class="eyebrow">Checklist</p>
+  <h2>Shopping List</h2>
+  <ul class="flyer-dates">
+    <li>Real Canadian Superstore &mdash; valid Sat Dec 26 &ndash; Tue Dec 29</li>
+    <li>T&amp;T Supermarket &mdash; valid Fri Dec 25 &ndash; Thu Dec 31</li>
+    <li>Safeway &mdash; valid Fri Dec 25 &ndash; Thu Dec 31</li>
+    <li>Save On Foods &mdash; valid Thu Dec 17 &ndash; Sat Dec 26</li>
+  </ul>
+
+  <div class="store-group">
+    <h3>Real Canadian Superstore</h3>
+    <p class="cat-label">Produce</p>
+    <label class="item"><input type="checkbox"><span class="name">Strained Tomatoes, 680 ml (Homemade Vegetarian Chili)</span><span class="price num">$2.50</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Farmer&#x27;s Market Avocado Bag, Pkg Of 6</span><span class="price num">$3.58</span></label>
+    <label class="item"><input type="checkbox"><span class="name">PC Organics Mushrooms Whole Cremini Or White, 454 g <span class="fod">&#9888;&#65039; FODMAP</span></span><span class="price num">$3.98</span></label>
+    <p class="cat-label">Fruit &amp; Staples</p>
+    <label class="item"><input type="checkbox"><span class="name">Astro Yogurt Tubs, 650/750 g <span class="pl">good</span></span><span class="price num">$3.47</span></label>
+    <label class="item"><input type="checkbox"><span class="name">PC Black Label Eggnog Ice Cream, 500 ml <span class="pl">usual</span> <span class="fod">&#9888;&#65039; FODMAP</span></span><span class="price num">$4.50</span></label>
+    <label class="item"><input type="checkbox"><span class="name">No Name Potato Chips, 200 g <span class="pl">best logged</span></span><span class="price num">$1.48</span></label>
+    <p class="cat-label">Pantry Stock-Up</p>
+    <label class="item"><input type="checkbox"><span class="name">Silver Swan Soy Sauce, 1 l <span class="pl">new</span></span><span class="price num">$2.29</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Filippo Berio Olive Oil, 500-750 ml <span class="pl">best logged</span></span><span class="price num">$9.99</span></label>
+  </div>
+
+  <div class="store-group">
+    <h3>T&amp;T Supermarket</h3>
+    <p class="cat-label">Produce</p>
+    <label class="item"><input type="checkbox"><span class="name">Sweet Potatoes (Oven Roasted Vegetables)</span><span class="price num">$2.68/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Shanghai Bok Choy Sprout</span><span class="price num">$2.48/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Yu Choy Junior / Gai Lan Junior</span><span class="price num">$2.88/lb</span></label>
+    <p class="cat-label">Pantry Stock-Up</p>
+    <label class="item"><input type="checkbox"><span class="name">Fair Brand Jasmine Rice <span class="pl">new</span></span><span class="price num">$27.99</span></label>
+  </div>
+
+  <div class="store-group">
+    <h3>Safeway</h3>
+    <p class="cat-label">Protein</p>
+    <label class="item"><input type="checkbox"><span class="name">Fresh Pork Tenderloin or Pork Loin Back Ribs (Instant Pot Chinese Braised Pork Ribs)</span><span class="price num">$3.99/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Fresh Medium Ground Chuck Beef (Classic Smash Burgers)</span><span class="price num">$6.99/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Fresh Pork Shoulder Blade Roasts or Steaks (Instant Pot Kalua Pork)</span><span class="price num">$4.49/lb</span></label>
+    <p class="cat-label">Great deals (optional)</p>
+    <label class="item"><input type="checkbox"><span class="name">Atlantic Canada 3-4 oz Lobster Tail <span class="pl">at or near the lowest logged ($6.99)</span></span><span class="price num">$6.99</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Bacon (Kalua Pork uses 3 slices) <span class="pl">20% below usual ($4.99)</span></span><span class="price num">$3.99</span></label>
+    <p class="cat-label">Produce</p>
+    <label class="item"><input type="checkbox"><span class="name">Green, Red or Savoy Cabbage (Instant Pot Kalua Pork)</span><span class="price num">$1.49/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Long English Cucumbers (Smashed Asian Cucumber Salad)</span><span class="price num">$2.49</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Celery Hearts (Homemade Vegetarian Chili)</span><span class="price num">$3.99</span></label>
+    <p class="cat-label">Fruit &amp; Staples</p>
+    <label class="item"><input type="checkbox"><span class="name">Extra Large Green or Red Grapes <span class="pl">good</span></span><span class="price num">$3.44/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Sweet Mandarins or Clementines <span class="pl">best logged</span></span><span class="price num">$2.44/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Yellow-Flesh Peaches or Nectarines <span class="pl">best logged</span></span><span class="price num">$3.99/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Chewy or Dipps Granola Bars <span class="pl">new</span></span><span class="price num">$4.50</span></label>
+  </div>
+
+  <div class="store-group">
+    <h3>Save On Foods</h3>
+    <p class="cat-label">Great deals (optional)</p>
+    <label class="item"><input type="checkbox"><span class="name">Prime Rib Roast <span class="pl">at or near the lowest logged ($19.99/lb). Fits Roasted and Reverse Seared Prime Rib</span></span><span class="price num">$19.99/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Ling Cod Fillet <span class="pl">at or near the lowest logged ($13.56/lb). Fits Garlic Herb Baked Cod</span></span><span class="price num">$2.99/100g</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Chicken Drumsticks <span class="pl">17% below usual ($4.81/lb). Fits Thai Red Curry with Chicken, Zucchini &amp; Bell Pepper or Crispy Pan-Fried Lemongrass Chicken Thighs</span></span><span class="price num">$3.99/lb</span></label>
+    <p class="cat-label">Produce</p>
+    <label class="item"><input type="checkbox"><span class="name">Carrots (Homemade Vegetarian Chili)</span><span class="price num">$4.99</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Broccoli Crowns</span><span class="price num">$1.99/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Brussels Sprouts</span><span class="price num">$2.99/lb</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Green Onions (Braised Pork Ribs, Korean Beef Bowls)</span><span class="price num">$1.99</span></label>
+    <p class="cat-label">Fruit &amp; Staples</p>
+    <label class="item"><input type="checkbox"><span class="name">Dole Pineapple <span class="pl">usual</span></span><span class="price num">$5.00</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Western Family Cream Cheese <span class="pl">usual</span></span><span class="price num">$3.49</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Western Family Frozen Vegetables <span class="pl">usual</span></span><span class="price num">$7.00</span></label>
+    <p class="cat-label">Pantry Stock-Up</p>
+    <label class="item"><input type="checkbox"><span class="name">Western Family Broth <span class="pl">best logged</span></span><span class="price num">$1.79</span></label>
+    <label class="item"><input type="checkbox"><span class="name">Western Family Canned Tomatoes <span class="pl">best logged</span></span><span class="price num">$5.00</span></label>
+  </div>
+
+</section>
+
+<section id="recipes">
+  <p class="eyebrow">Cook from here</p>
+  <h2>Recipes</h2>
+  <p class="lead">This week&rsquo;s draft was picked automatically from recipes we&rsquo;ve saved whose main protein is on sale, plus one vegetarian dish and, when one matches a deal, one recipe we haven&rsquo;t tried yet.</p>
+
+  <details class="recipe">
+    <summary><h3>Homemade Vegetarian Chili</h3><span class="tag new">new</span><span class="tag batch">batch</span><span class="tag veg">veg</span><span class="tag fod">&#9888;&#65039; FODMAP high</span></summary>
+    <p class="leverages"><strong>Vegetarian pick</strong> &middot; rotates weekly, sale or not</p>
+    <div class="recipe-body">
+<p class="meta">Serves 4 large or 6 moderate · ~20 min active · ~1 hr total · Reheats excellently, freezes well · <strong>Vegetarian</strong> (vegan as written)</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://cookieandkate.com/vegetarian-chili-recipe/">Homemade Vegetarian Chili, Cookie and Kate</a> — <strong>4.9★ from 2,165 ratings</strong>.</p>
+<div class="modnote"><p>Added 2026-12-14 to the vegetarian pool (not yet cooked). Chili powder strength varies a lot by brand: start with 1 tbsp, taste, then add more.</p>
+</div>
+<p class="fodmap-flag">&#9888;&#65039; FODMAP flag: high — beans, onion and garlic. Lighter option: green onion tops and garlic-infused oil instead of onion and garlic, and swap one can of beans for canned lentils.</p>
+<h4>Ingredients</h4>
+<ul>
+<li>2 tbsp extra-virgin olive oil</li>
+<li>1 medium red onion, chopped</li>
+<li>1 large red bell pepper, chopped</li>
+<li>2 medium carrots, chopped</li>
+<li>2 celery ribs, chopped</li>
+<li>½ tsp salt, divided</li>
+<li>4 garlic cloves, minced</li>
+<li>2 tbsp chili powder (the spice blend)</li>
+<li>2 tsp ground cumin</li>
+<li>1½ tsp smoked paprika</li>
+<li>1 tsp dried oregano</li>
+<li>1 can (28 oz / 796 ml) diced tomatoes, with juices</li>
+<li>2 cans (15 oz / 398 ml each) black beans, rinsed and drained</li>
+<li>1 can (15 oz / 398 ml) pinto beans, rinsed and drained</li>
+<li>2 cups vegetable broth or water</li>
+<li>1 bay leaf</li>
+<li>2 tbsp chopped cilantro, plus more to serve</li>
+<li>1–2 tsp red wine vinegar or lime juice</li>
+<li>Toppings: grated cheddar, sour cream, avocado, tortilla chips</li>
+</ul>
+<h4>Equipment</h4>
+<p>Large Dutch oven or heavy pot, blender or potato masher</p>
+<h4>Steps</h4>
+<ol>
+<li><strong>Cook the vegetables.</strong> Warm the oil in the pot over medium heat until it shimmers (the surface looks rippled). Add the onion, bell pepper, carrot, celery and ¼ tsp salt. Cook 7–10 minutes, stirring now and then, until the onion is see-through and the carrots have softened.</li>
+<li><strong>Toast the spices.</strong> Add the garlic, chili powder, cumin, smoked paprika and oregano. Stir constantly for about 1 minute, until it smells strongly fragrant. Don't let the spices scorch.</li>
+<li><strong>Simmer.</strong> Add the tomatoes with their juice, both kinds of beans, the broth and the bay leaf. Bring to a simmer, then lower the heat so it bubbles gently. Cook about 30 minutes, stirring now and then so nothing sticks to the bottom.</li>
+<li><strong>Thicken.</strong> Turn off the heat and remove the bay leaf. Carefully blend about 1½ cups of the chili (with some liquid) until smooth and stir it back in. A potato masher pressed into the pot a dozen times works too. This gives the chili a thick, hearty body.</li>
+<li><strong>Season.</strong> Stir in the cilantro and vinegar or lime juice. Taste and add the remaining salt if it tastes flat. Serve with toppings.</li>
+</ol>
+<h4>Safety Note</h4>
+<p>No meat. Hot chili splatters when blended: fill the blender no more than halfway and vent the lid with a towel over it.</p>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 4 days or freeze in portions. Microwave covered 2–3 minutes, stirring halfway. Pack toppings separately.</p>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary><h3>Instant Pot Chinese Braised Pork Ribs</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag batch">batch</span><span class="tag fod">&#9888;&#65039; FODMAP high</span></summary>
+    <p class="leverages"><strong>Leverages</strong> &middot; Safeway Fresh Pork Tenderloin or Pork Loin Back Ribs ($3.99/lb) (stand-in cut) &middot; 20% below usual ($4.97/lb)</p>
+    <div class="recipe-body">
+<p class="meta">Serves 3–4 · ~15 min active · ~50 min total · Reheats well; the bones are fine in a lunch container</p>
+<p class="source"><strong>Source:</strong> recipe text saved 2026-10-23. The original site is unknown, so there's no public rating. Our own score is 5★. Followed as given; the steps below only add doneness cues.</p>
+<div class="modnote"><p>⚠️ <strong>FODMAP flag (high):</strong> 4 garlic cloves plus 1 tbsp honey. <strong>To lighten it yourself:</strong> replace the garlic with 1 tbsp garlic-infused oil, swap the honey for maple syrup, and use only the green tops of the scallions.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>3 lb pork spare ribs, cut into individual ribs (or 2-rib pieces)</li>
+<li>4 cloves garlic, smashed or minced</li>
+<li>2 scallions, chopped</li>
+<li>½ cup water</li>
+<li>Toasted sesame seeds, for garnish</li>
+</ul>
+<p><strong>Sauce mixture:</strong>
+- 3 tbsp soy sauce
+- 1 tbsp dark soy sauce
+- 1 tbsp oyster sauce
+- 3 tbsp Shaoxing wine
+- 2 tbsp brown sugar
+- 1 tbsp honey
+- 1 tsp Chinese five-spice powder</p>
+<h4>Equipment</h4>
+<p>Instant Pot / electric pressure cooker, large pot for parboiling, colander, small bowl, tongs</p>
+<h4>Steps</h4>
+<ol>
+<li><strong>Parboil (optional if short on time).</strong> Put the ribs in a large pot and cover with cold water. Bring to a boil over high heat, then boil 10 minutes. Grey foam will rise to the surface; that's the impurities coming out. Drain in a colander and rinse each rib under warm water until the foam is gone.</li>
+<li><strong>Mix the sauce.</strong> In a small bowl, stir the soy sauce, dark soy, oyster sauce, Shaoxing wine, brown sugar, honey and five-spice until the sugar dissolves.</li>
+<li><strong>Combine.</strong> Put the ribs in the Instant Pot. Add the garlic, scallions, sauce mixture and ½ cup water. Toss gently with tongs so every rib is coated.</li>
+<li><strong>Pressure cook.</strong> Lock the lid, set the valve to Sealing, and cook on Manual / High Pressure for 20 minutes.</li>
+<li><strong>Release.</strong> When the timer ends, leave it alone for 10 minutes (natural release), then turn the valve to Venting to release the rest. Open the lid only once the float pin has dropped.</li>
+<li><strong>Thicken the sauce.</strong> Switch to Sauté and simmer uncovered, stirring often, until the sauce reduces to a glossy glaze that coats the back of a spoon. This usually takes 5–10 minutes. Watch the last couple of minutes: the sugar can catch and burn once the liquid gets low. Turn the ribs in the glaze to coat.</li>
+<li><strong>Serve.</strong> Sprinkle with toasted sesame seeds. Serve with steamed jasmine rice and a green vegetable.</li>
+</ol>
+<h4>Safety Note</h4>
+<p>Pork is safe at 145°F/63°C with a 3-minute rest. Twenty minutes at high pressure takes spare ribs far past that, to tender. The meat should pull easily from the bone.</p>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 4 days with the glaze. Microwave covered 2–3 minutes, or warm in a covered pan with a splash of water until heated through. Freezes up to 2 months.</p>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary><h3>Classic Smash Burgers</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag fresh">fresh-only</span><span class="tag fod">&#9888;&#65039; FODMAP high</span></summary>
+    <p class="leverages"><strong>Leverages</strong> &middot; Safeway Fresh Medium Ground Chuck Beef ($6.99/lb) &middot; about the usual price; sold only as a 5 lb tube, so use it for the burgers and the rice bowls and freeze the rest</p>
+    <div class="recipe-body">
+<p class="meta">Serves 4 double-patty burgers (2 people × 2 burgers) · ~18 min active · ~30 min total · Best eaten fresh — not a reheat/transport dish</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://natashaskitchen.com/smash-burger-recipe/">Smash Burger Recipe, Natasha's Kitchen</a> — <strong>4.98★ from 325 ratings</strong>.</p>
+<div class="modnote"><p>⚠️ <strong>FODMAP flag (high):</strong> the red onion topping and the wheat bun are the notable triggers here. <strong>To lighten it yourself:</strong> swap the red onion for pickled onion in a small amount or the green tops of green onions, and swap the brioche bun for a gluten-free bun or a lettuce wrap. Garlic powder in the patty seasoning is optional and can be omitted.</p>
+</div>
+<h4>Ingredients</h4>
+<p><strong>Patties:</strong>
+- 1½ lb ground beef (80/20), divided into 8 portions (~3 oz each)
+- Salt, to taste
+- Black pepper, to taste
+- Garlic powder, optional (see FODMAP note)
+- 4 slices medium cheddar cheese</p>
+<p><strong>Sauce:</strong>
+- ⅓ cup mayonnaise
+- 1 tsp yellow mustard</p>
+<p><strong>Toppings:</strong>
+- 4 burger buns (brioche recommended)
+- 2 cups shredded iceberg lettuce
+- 1 large tomato, sliced
+- ½ red onion, thinly sliced (see FODMAP note)
+- 2 dill pickles, cut into 12 slices total</p>
+<h4>Equipment</h4>
+<p>Griddle or cast-iron skillet, burger press (or a sturdy flat-bottomed object), parchment paper squares, metal spatula, mixing bowl</p>
+<h4>Steps</h4>
+<ol>
+<li>Divide the ground beef into 8 equal portions (~3 oz each) and roll into loose balls. Cover and refrigerate until ready to cook — keeping the beef cold helps it hold together while smashing.</li>
+<li>Stir the mayonnaise and mustard together in a small bowl for the sauce; set aside.</li>
+<li>Prep all toppings ahead of time: shred the lettuce, slice the tomato, thinly slice the onion, and slice the pickles.</li>
+<li>Butter the cut sides of the buns and toast over medium heat in a dry skillet until golden brown, 1–2 minutes. Set aside.</li>
+<li>Heat the griddle or skillet over medium-high heat until visibly hot (a drop of water should sizzle and evaporate almost instantly). Place 2–4 beef balls on the hot surface, spaced apart. Immediately lay a square of parchment paper over each ball and firmly press down with a burger press (or a flat, heavy object) to smash into a thin patty, about ¼-inch thick.</li>
+<li>Peel off the parchment. Season the exposed side with salt, pepper, and garlic powder if using. Add ½ tsp of the mayo-mustard sauce on top. Cook undisturbed for about 2 minutes, until the bottom is deeply browned and crisp at the edges — you'll see the edges turn dark and lacy.</li>
+<li>Flip each patty and cook 1 minute more. Top half of the patties with a slice of cheddar, then stack the other patty on top (cheese side in) so each burger is a double patty with melted cheese in the middle.</li>
+<li>Assemble: spread sauce on the bottom bun, then layer pickles, lettuce, tomato, and onion. Add the double patty stack and the top bun.</li>
+</ol>
+<h4>Safety Note</h4>
+<p>Ground beef must reach a minimum internal temperature of 160°F/71°C. Smash-cooked patties are thin and cooked hot and fast, so by the time both sides are well-browned they're reliably past this point — texture (firm, no pink) is the practical doneness cue since patties are too thin to probe reliably.</p>
+<h4>Storage &amp; Reheat</h4>
+<p>Best assembled and eaten immediately — this isn't a leftovers or lunch-transport dish (crispy patty, soft bun, fresh toppings). If you do have leftover cooked patties, store them separately from the buns/toppings in the fridge up to 2 days and reheat in a hot dry skillet, ~1 minute per side, then rebuild the burger fresh.</p>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary><h3>Korean Ground Beef and Rice Bowls</h3><span class="tag new">new pick</span><span class="tag batch">batch</span><span class="tag fod">&#9888;&#65039; FODMAP moderate</span></summary>
+    <p class="leverages"><strong>Leverages</strong> &middot; Safeway Fresh Medium Ground Chuck Beef ($6.99/lb) &middot; about the usual price; sold only as a 5 lb tube, so use it for the burgers and the rice bowls and freeze the rest</p>
+    <div class="recipe-body">
+<p class="meta">Serves 4 (2 people × 2 meals) · ~5 min active · ~20 min total · Reheats well, freezes well</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://therecipecritic.com/korean-ground-beef-rice-bowls">Korean Ground Beef and Rice Bowls, The Recipe Critic</a> — <strong>4.89★ from 734 ratings</strong>.</p>
+<div class="modnote"><p>Added 2026-12-14 to the deal-gap pool (not yet cooked; it was on the 2026-07-20 menu). Any ground meat on sale works — ground turkey and ground pork are popular swaps. Readers often double the sauce and stir in broccoli or frozen stir-fry vegetables to make it a fuller meal.</p>
+<p>⚠️ <strong>FODMAP flag (moderate):</strong> 3 garlic cloves. <strong>To lighten it yourself:</strong> brown the meat in 1 tbsp garlic-infused oil instead of adding garlic.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>1 lb lean ground beef (90% lean), or ground turkey/pork/chicken</li>
+<li>3 garlic cloves, minced</li>
+<li>¼ cup packed brown sugar (readers often use less)</li>
+<li>¼ cup reduced-sodium soy sauce</li>
+<li>2 tsp sesame oil</li>
+<li>¼ tsp ground ginger (or 1 tsp grated fresh ginger)</li>
+<li>¼ tsp red pepper flakes</li>
+<li>¼ tsp black pepper</li>
+<li>2 cups hot cooked jasmine rice</li>
+<li>Sliced green onion and sesame seeds, to garnish</li>
+<li>Optional: 2–3 cups broccoli florets or frozen stir-fry vegetables</li>
+</ul>
+<h4>Equipment</h4>
+<p>Large skillet, small bowl</p>
+<h4>Steps</h4>
+<ol>
+<li>Put the skillet over medium heat. Add the beef and garlic and cook, breaking the meat into small crumbles, until no pink remains, about 6–8 minutes. Spoon off excess fat. (If adding vegetables, add them now and cook until tender-crisp.)</li>
+<li>In a small bowl, whisk the brown sugar, soy sauce, sesame oil, ginger, red pepper flakes and pepper.</li>
+<li>Pour the sauce over the beef and simmer 1–2 minutes so it soaks in.</li>
+<li>Serve over rice, topped with green onion and sesame seeds.</li>
+</ol>
+<h4>Safety Note</h4>
+<p>Ground beef, pork and turkey must reach 160°F / 71°C (ground turkey or chicken 165°F / 74°C) — cook until no pink remains.</p>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 4 days or freeze up to 3 months (cool completely first). Microwave covered with the rice 1½–2 minutes, stirring halfway.</p>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary><h3>Garlic Herb Roasted Pork Tenderloin</h3><span class="tag new">new</span><span class="tag batch">batch</span><span class="tag fod">&#9888;&#65039; FODMAP moderate</span></summary>
+    <p class="leverages"><strong>Leverages</strong> &middot; Safeway Fresh Pork Tenderloin or Pork Loin Back Ribs ($3.99/lb) &middot; at or near the lowest logged ($3.97/lb)</p>
+    <div class="recipe-body">
+<p class="meta">Serves 6 (2 people × 3 meals, ~4 oz each) · ~15 min active · ~30 min total · Reheats fine sliced with a splash of liquid</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://natashaskitchen.com/roasted-pork-tenderloin-recipe/">Roasted Pork Tenderloin, Natasha's Kitchen</a> — <strong>4.96★ from 908 ratings</strong>.</p>
+<div class="modnote"><p>Moved into the repo 2026-12-14 from the Recommendation Tally in <code>MEAL_HISTORY.md</code> (suggested 3 times, last 2026-10-19, never cooked — count carried over as <code>times_suggested: 3</code>). Serve with rice and a roasted vegetable; slice leftovers for lunch bowls.</p>
+<p>⚠️ <strong>FODMAP flag (moderate):</strong> garlic powder in the rub. <strong>To lighten it yourself:</strong> leave out the garlic powder and sear in garlic-infused oil.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>1½ lb pork tenderloin (usually 1 large or 2 small)</li>
+<li>1 tsp sea salt</li>
+<li>½ tsp black pepper</li>
+<li>1 tsp Italian seasoning</li>
+<li>1 tsp garlic powder</li>
+<li>1 tsp ground coriander (skip if you don't have it)</li>
+<li>2 tbsp light olive oil or vegetable oil, divided</li>
+</ul>
+<h4>Equipment</h4>
+<p>Large oven-safe skillet (cast iron is ideal), fork, meat thermometer, cutting board</p>
+<h4>Steps</h4>
+<ol>
+<li>Heat the oven to 400°F with a rack in the middle.</li>
+<li>Trim off any fat and the thin, shiny silver skin (slide a sharp knife just under it). Pat the pork dry.</li>
+<li>Poke the pork all over with a fork and rub it with 1 tbsp oil.</li>
+<li>Mix the salt, pepper, Italian seasoning, garlic powder and coriander, and rub it evenly over the whole tenderloin.</li>
+<li>Heat the remaining 1 tbsp oil in the skillet over medium-high. Sear the pork on all sides until browned, about 6 minutes total.</li>
+<li>Move the skillet to the oven. Roast uncovered 13–15 minutes, flipping halfway, until the thickest part reads 145°F (the source pulls it at 150°F).</li>
+<li>Rest on a cutting board 5–10 minutes, then slice into ½-inch medallions.</li>
+</ol>
+<h4>Safety Note</h4>
+<p>Pork must reach 145°F / 63°C, then rest at least 3 minutes. A slightly pink centre at 145°F is safe and keeps it juicy.</p>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 4 days. Reheat slices covered in the microwave with 1 tbsp water or broth, 60–90 seconds, so they don't dry out.</p>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary><h3>Instant Pot Kalua Pork</h3><span class="tag new">new</span><span class="tag batch">batch</span></summary>
+    <p class="leverages"><strong>Leverages</strong> &middot; Safeway Fresh Pork Shoulder Blade Roasts or Steaks ($4.49/lb) &middot; about the usual price</p>
+    <div class="recipe-body">
+<p class="meta">Serves 8 (2 people × 4 meals) · ~10 min active · ~2 hr total (mostly hands-off) · Reheats well, freezes well</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://nomnompaleo.com/pressure-cooker-kalua-pig">Instant Pot Kalua Pork, Nom Nom Paleo</a> — <strong>4.92★ from 156 ratings</strong>.</p>
+<div class="modnote"><p>Added 2026-12-14 to the Instant Pot pool (not yet cooked). Hawaiian-style smoky salted pork — just pork, bacon, salt and water, with cabbage cooked in the juices at the end. Boneless shoulder or butt works the same. The source uses red Alaea Hawaiian salt; plain coarse salt works (a few drops of liquid smoke adds the smoky note if you like).</p>
+</div>
+<p class="fodmap-flag">&#9888;&#65039; FODMAP flag: none (the garlic is optional — skip it).</p>
+<h4>Ingredients</h4>
+<ul>
+<li>3 bacon slices</li>
+<li>5 lb pork shoulder or butt roast (bone-in or boneless)</li>
+<li>1½ tbsp coarse sea salt (Alaea Hawaiian salt if you have it) — about ¾ tsp per lb; use half if fine salt</li>
+<li>5 garlic cloves, peeled (optional)</li>
+<li>1 cup water</li>
+<li>1 head green cabbage, cored and cut into 6 wedges</li>
+<li>To serve: rice</li>
+</ul>
+<h4>Equipment</h4>
+<p>Instant Pot, two forks</p>
+<h4>Steps</h4>
+<ol>
+<li>Set the Instant Pot to Sauté and lay the bacon flat on the bottom. Cook until browned on both sides.</li>
+<li>Cut the pork into 3 equal pieces. If using garlic, cut small slits in the meat and tuck the cloves in.</li>
+<li>Rub the salt evenly over all the pork.</li>
+<li>Set the pork on the bacon in a single layer and pour in the water.</li>
+<li>Lock the lid, set to Sealing, and cook on HIGH pressure 90 minutes. Let the pressure release naturally (~15 minutes).</li>
+<li>Check the pork is fork-tender; if not, cook 5–10 minutes more. Lift it out onto a board.</li>
+<li>Taste the cooking liquid (add water if too salty). Add the cabbage wedges, seal, and cook on HIGH 1–5 minutes (shorter = crunchier). Quick-release.</li>
+<li>Shred the pork with two forks, discarding bones and fat, and moisten with some of the juices. Serve with the cabbage over rice.</li>
+</ol>
+<h4>Safety Note</h4>
+<p>Pork must reach at least 145°F / 63°C; 90 minutes under pressure takes it far beyond that to fall-apart tender.</p>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 4 days or freeze for several months with some juices. Microwave covered 1½–2 minutes.</p>
+    </div>
+  </details>
+
+  <div class="unused">
+    <p class="cat-label">Strong deals not used</p>
+    <ul>
+      <li>Save On Foods Prime Rib Roast ($19.99/lb) &mdash; at or near the lowest logged ($19.99/lb). Fits Roasted and Reverse Seared Prime Rib.</li>
+      <li>Save On Foods Ling Cod Fillet ($2.99/100g) &mdash; at or near the lowest logged ($13.56/lb). Fits Garlic Herb Baked Cod.</li>
+      <li>Save On Foods Chicken Drumsticks ($3.99/lb) &mdash; 17% below usual ($4.81/lb). Fits Thai Red Curry with Chicken, Zucchini &amp; Bell Pepper or Crispy Pan-Fried Lemongrass Chicken Thighs.</li>
+    </ul>
+  </div>
+
+</section>
+
+<section id="sides">
+  <p class="eyebrow">Get your veggies</p>
+  <h2>Sides</h2>
+  <p class="lead">Easy vegetable sides to pair with any recipe above &mdash; mostly bagged frozen veg. Ones with a vegetable on sale this week come first.</p>
+
+  <details class="recipe">
+    <summary><h3>Smashed Asian Cucumber Salad</h3><span class="tag new">new</span><span class="tag veg">fresh veg</span><span class="tag fod">&#9888;&#65039; FODMAP moderate</span></summary>
+    <p class="leverages"><strong>On sale</strong> &middot; Safeway Long English Cucumbers ($2.49)</p>
+    <div class="recipe-body">
+<p class="meta">Serves 4 · ~10 min total · No cooking · Serve right away</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://thewoksoflife.com/smashed-asian-cucumber-salad/">Smashed Asian Cucumber Salad, The Woks of Life</a> — <strong>4.99★ from 137 ratings</strong>.</p>
+<div class="modnote"><p>Added 2026-12-14 to the veggie-side pool (not yet cooked). A cool, crunchy side for the Asian mains (Korean beef, char siu, stir-fries). Make it just before eating — the salt draws water out and dilutes the dressing if it sits.</p>
+<p>⚠️ <strong>FODMAP flag (moderate):</strong> 2–4 garlic cloves. <strong>To lighten it yourself:</strong> leave out the raw garlic and add 1 tsp garlic-infused oil to the dressing.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>1–1½ lb seedless cucumbers (about 2 English cucumbers)</li>
+<li>1 tsp salt</li>
+<li>2½ tsp sugar</li>
+<li>2 tsp sesame oil</li>
+<li>3 tsp light soy sauce</li>
+<li>1½ tbsp rice vinegar</li>
+<li>2–4 garlic cloves, finely chopped</li>
+<li>1–2 tsp chili oil (optional)</li>
+<li>2 tsp toasted sesame seeds</li>
+<li>¼ cup chopped cilantro</li>
+</ul>
+<h4>Steps</h4>
+<ol>
+<li>Rinse and dry the cucumbers. Stir the salt, sugar, sesame oil, soy sauce and vinegar until dissolved.</li>
+<li>Lay a large knife flat on a cucumber and press down firmly (or tap with your fist) until it cracks open. Repeat along its length, then cut on an angle into bite-size pieces. Repeat with the other cucumber.</li>
+<li>Toss the cucumber with the dressing, garlic and chili oil.</li>
+<li>Top with sesame seeds and cilantro and serve right away.</li>
+</ol>
+<h4>Storage &amp; Reheat</h4>
+<p>Best eaten within an hour. The undressed smashed cucumber keeps a day in the fridge; dress just before serving.</p>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary><h3>Honey Garlic Butter Roasted Carrots</h3><span class="tag new">new</span><span class="tag veg">fresh veg</span><span class="tag fod">&#9888;&#65039; FODMAP moderate</span></summary>
+    <p class="leverages"><strong>On sale</strong> &middot; Save On Foods Carrots ($4.99)</p>
+    <div class="recipe-body">
+<p class="meta">Serves 6 · ~10 min active · ~35 min total</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://diethood.com/honey-garlic-butter-roasted-carrots-recipe">Honey Garlic Butter Roasted Carrots, Diethood</a> — <strong>4.75★ from 125 ratings</strong>.</p>
+<div class="modnote"><p>Added 2026-12-14 to the veggie-side pool (not yet cooked). Carrots are cheap and often on sale in 3–5 lb bags. Frozen sliced carrots also work: roast them from frozen at 450°F for 20–25 minutes, then toss with the warm honey-garlic butter.</p>
+<p>⚠️ <strong>FODMAP flag (moderate):</strong> honey and 4 garlic cloves. <strong>To lighten it yourself:</strong> use maple syrup instead of honey and cook the butter with 1 tbsp garlic-infused oil instead of garlic.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>2 lb carrots, cut on the diagonal into 2–3-inch pieces</li>
+<li>5 tbsp butter</li>
+<li>4 garlic cloves, minced</li>
+<li>2 tbsp honey (or maple syrup)</li>
+<li>¼ tsp salt, or to taste</li>
+<li>¼ tsp black pepper</li>
+<li>Chopped parsley, to garnish</li>
+</ul>
+<h4>Steps</h4>
+<ol>
+<li>Heat the oven to 425°F and grease a rimmed baking sheet.</li>
+<li>Melt the butter in a large skillet over medium heat. Add the garlic and cook about 3 minutes, stirring, until lightly golden — don't let it burn.</li>
+<li>Off the heat, stir in the honey.</li>
+<li>Toss the carrots in the honey-garlic butter (right in the skillet or in a bowl) and season with salt and pepper.</li>
+<li>Spread in one layer and bake 22–25 minutes until browned and tender. Taste, adjust, and sprinkle with parsley.</li>
+</ol>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 4 days. Microwave covered 1–1½ minutes.</p>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary><h3>Oven Roasted Vegetables</h3><span class="tag new">new</span><span class="tag veg">fresh veg</span><span class="tag fod">&#9888;&#65039; FODMAP moderate</span></summary>
+    <p class="leverages"><strong>On sale</strong> &middot; T&amp;T Supermarket Sweet Potatoes ($2.68/lb)</p>
+    <div class="recipe-body">
+<p class="meta">Serves 6 · ~20 min active · ~45 min total · Makes a big tray — good with any main</p>
+<p class="source"><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.wellplated.com/oven-roasted-vegetables/">Oven Roasted Vegetables, Well Plated</a> — <strong>4.80★ from 367 ratings</strong>.</p>
+<div class="modnote"><p>Added 2026-12-14 to the veggie-side pool (not yet cooked). A two-pan tray of whatever fresh vegetables are cheapest that week. Swap in cauliflower or Brussels sprouts for the broccoli. Keeps 5 days, so it doubles as lunch-bowl veg.</p>
+<p>⚠️ <strong>FODMAP flag (moderate):</strong> red onion, garlic powder and broccoli. <strong>To lighten it yourself:</strong> leave out the onion and garlic powder; swap the broccoli for extra zucchini or green beans.</p>
+</div>
+<h4>Ingredients</h4>
+<ul>
+<li>2 bell peppers, cut in 1-inch pieces</li>
+<li>2 medium zucchini, cut in ½-inch pieces</li>
+<li>1 small sweet potato, cut in ¾-inch pieces</li>
+<li>1 small red onion, cut in 1-inch pieces</li>
+<li>1 small head broccoli, cut in florets</li>
+<li>3 tbsp olive oil</li>
+<li>1 tbsp Dijon mustard (or another 1 tbsp oil)</li>
+<li>2 tsp Italian seasoning</li>
+<li>1 tsp kosher salt</li>
+<li>½ tsp garlic powder</li>
+<li>½ tsp black pepper</li>
+<li>3 tbsp grated Parmesan (optional)</li>
+</ul>
+<h4>Steps</h4>
+<ol>
+<li>Put racks in the upper and lower thirds and heat the oven to 400°F. Spray two large rimmed baking sheets.</li>
+<li>In a big bowl, toss all the vegetables with the oil and mustard, then the Italian seasoning, salt, garlic powder and pepper. Make sure the broccoli gets coated.</li>
+<li>Divide between the two pans in single layers.</li>
+<li>Roast 25–35 minutes, tossing and swapping the pans halfway, until browned at the edges and tender.</li>
+<li>Sprinkle with Parmesan if using.</li>
+</ol>
+<h4>Storage &amp; Reheat</h4>
+<p>Refrigerate up to 5 days or freeze up to 3 months. Reheat in a 400°F oven or microwave.</p>
+    </div>
+  </details>
+
+</section>
+
+<section id="favorites">
+  <p class="eyebrow">Our greatest hits</p>
+  <h2>Favorites</h2>
+  <p class="lead">The recipes we&rsquo;ve cooked and rated 4&ndash;5&#9733; &mdash; always here, regardless of this week&rsquo;s deals. A few are shown at random each visit; tap <strong>Shuffle</strong> for a different set, or tap any card to expand.</p>
+
+  <div class="fav-controls">
+    <span class="fav-count" id="fav-count"></span>
+    <button type="button" class="fav-shuffle" id="fav-shuffle">&#8635; Shuffle favorites</button>
+  </div>
+
+  <div id="fav-pool">
+  <details class="recipe fav-card">
+    <summary><h3>Instant Pot Chinese Braised Pork Ribs</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag batch">batch</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 3&ndash;4 &middot; ~15 min active &middot; ~50 min total &middot; reheats well; the bones are fine in a lunch container</p>
+      <p class="source">Source: our own recipe card (original site unknown, no public rating). Cooked and scored 5&#9733; by us &mdash; in the repo (<code>recipes/instant-pot-chinese-braised-pork-ribs.md</code>).</p>
+      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (high):</strong> 4 garlic cloves plus 1 tbsp honey. Lighter option: replace the garlic with 1 tbsp garlic-infused oil, swap the honey for maple syrup, and use only the green tops of the scallions.</p>
+      <h4>Ingredients</h4>
+      <ul>
+        <li>3 lb pork spare ribs, cut into individual ribs (or 2-rib pieces)</li>
+        <li>4 cloves garlic, smashed or minced</li>
+        <li>2 scallions, chopped</li>
+        <li>&frac12; cup water</li>
+        <li>Toasted sesame seeds, for garnish</li>
+      </ul>
+      <h4>Sauce Mixture</h4>
+      <ul>
+        <li>3 tbsp soy sauce</li>
+        <li>1 tbsp dark soy sauce</li>
+        <li>1 tbsp oyster sauce</li>
+        <li>3 tbsp Shaoxing wine</li>
+        <li>2 tbsp brown sugar</li>
+        <li>1 tbsp honey</li>
+        <li>1 tsp Chinese five-spice powder</li>
+      </ul>
+      <h4>Equipment</h4>
+      <p>Instant Pot / electric pressure cooker, large pot for parboiling, colander, small bowl, tongs</p>
+      <h4>Steps</h4>
+      <ol>
+        <li><strong>Parboil (optional if short on time).</strong> Put the ribs in a large pot and cover with cold water. Bring to a boil over high heat, then boil 10 minutes. Grey foam will rise to the surface; that&rsquo;s the impurities coming out. Drain and rinse each rib under warm water until the foam is gone.</li>
+        <li><strong>Mix the sauce.</strong> Stir the soy sauce, dark soy, oyster sauce, Shaoxing wine, brown sugar, honey and five-spice in a small bowl until the sugar dissolves.</li>
+        <li><strong>Combine.</strong> Put the ribs in the Instant Pot. Add the garlic, scallions, sauce and &frac12; cup water. Toss gently with tongs so every rib is coated.</li>
+        <li><strong>Pressure cook.</strong> Lock the lid, set the valve to Sealing, and cook on Manual / High Pressure for 20 minutes.</li>
+        <li><strong>Release.</strong> When the timer ends, leave it 10 minutes (natural release), then turn the valve to Venting for the rest. Open the lid only once the float pin has dropped.</li>
+        <li><strong>Thicken the sauce.</strong> Switch to Saut&eacute; and simmer uncovered, stirring often, until the sauce reduces to a glossy glaze that coats the back of a spoon, usually 5&ndash;10 minutes. Watch the last couple of minutes: the sugar can catch and burn once the liquid gets low. Turn the ribs in the glaze.</li>
+        <li><strong>Serve.</strong> Sprinkle with sesame seeds. Serve with jasmine rice and a green vegetable.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> pork is safe at 145&deg;F/63&deg;C with a 3-minute rest. Twenty minutes at high pressure takes spare ribs far past that, to tender. The meat should pull easily from the bone.</p>
+      <h4>Storage</h4>
+      <p>Refrigerate up to 4 days with the glaze. Microwave covered 2&ndash;3 minutes, or warm in a covered pan with a splash of water. Freezes up to 2 months.</p>
+    </div>
+  </details>
+  <details class="recipe fav-card">
+    <summary><h3>Thai Red Curry with Chicken, Zucchini &amp; Bell Pepper</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag batch">batch</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 5&ndash;6 (scaled up for lunches) &middot; ~10 min active &middot; ~30 min total &middot; reheats well; freezes up to 2 months. Keep rice separate.</p>
+      <p class="source">Source: <a href="https://www.recipetineats.com/thai-red-curry-with-chicken/" target="_blank" rel="noopener">RecipeTin Eats</a> &middot; 4.94&#9733; (356 ratings). Cooked and scored 5&#9733; by us &mdash; in the repo (<code>recipes/thai-red-curry-chicken-zucchini-bell-pepper.md</code>). Followed as written.</p>
+      <p class="modnote"><strong>Modified from source:</strong> the original finishes with pumpkin/squash + green beans; this version uses zucchini + bell pepper instead, added at the same late stage. Chicken scaled up from the source's 350 g to ~1.3 lb, with the sauce and aromatics increased to match.</p>
+      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (moderate):</strong> jarred red curry paste contains garlic, shallot, and often onion, and the jar-paste version adds more fresh garlic. Cooked as written (no substitution) and sat fine. Lighter option: skip the added garlic / ginger / lemongrass, use a bit less paste, and lean on the lime leaves and basil for aroma.</p>
+      <h4>Ingredients</h4>
+      <ul>
+        <li>8&ndash;10 tbsp (about &frac12; a 220 g jar) Thai red curry paste (Maesri or similar)</li>
+        <li>3 tbsp vegetable oil (canola or peanut)</li>
+        <li><em>Only if using jarred paste:</em> 3 garlic cloves minced, 1 tbsp grated fresh ginger, 2 tbsp lemongrass paste</li>
+        <li>1&frac34; cups (430 ml) low-sodium chicken broth</li>
+        <li>2 &times; 400 ml cans full-fat coconut milk</li>
+        <li>8&ndash;10 kaffir lime leaves (or 2 tsp lime zest + a squeeze of juice)</li>
+        <li>2 tbsp sugar (white, brown, or palm)</li>
+        <li>4 tsp fish sauce, plus more to taste</li>
+        <li>~1.3 lb (650 g) boneless skinless chicken thighs or deboned drumstick meat, sliced &frac13;-inch thick</li>
+        <li>2 medium green zucchini (~1 lb), halved lengthwise and sliced into half-moons</li>
+        <li>2 green bell peppers, cut into bite-size pieces</li>
+        <li>~20 Thai basil leaves</li>
+        <li>Steamed jasmine rice, to serve; optional: fresh red chilli slices, cilantro</li>
+      </ul>
+      <h4>Equipment</h4>
+      <p>Large deep skillet or wide pot, wooden spoon, cutting board, sharp knife</p>
+      <h4>Steps</h4>
+      <ol>
+        <li>Prep everything before you start the pan &mdash; this cooks fast. Slice the chicken, zucchini, and peppers; measure out the broth, coconut milk, sugar, and fish sauce.</li>
+        <li>Heat the oil in a large deep skillet over medium-high until it shimmers. Add the curry paste (and the garlic / ginger / lemongrass extras, if using jarred paste). Cook 2&ndash;3 minutes, stirring constantly, until the paste darkens, looks &ldquo;dried out,&rdquo; and the oil separates out around the edges &mdash; this bloom step builds the flavor, don't rush it.</li>
+        <li>Pour in the chicken broth, stirring to dissolve the paste. Bring to a rapid simmer and let it reduce by about half, 3&ndash;5 minutes.</li>
+        <li>Add the coconut milk, lime leaves, sugar, and fish sauce. Stir, then add the sliced chicken and spread it out in the liquid.</li>
+        <li>Bring back to a gentle simmer, then reduce to medium. Simmer 8&ndash;10 minutes, stirring now and then, until the chicken is cooked through (a slice cut open is opaque, no pink) and the sauce has thickened slightly.</li>
+        <li>Add the zucchini and bell peppers. Cook 4&ndash;6 minutes more, until the vegetables are crisp-tender (a knife tip meets slight resistance) and the sauce coats the back of a spoon.</li>
+        <li>Taste &mdash; add more fish sauce for salt, a pinch of sugar to balance. Turn off the heat and stir in the Thai basil until just wilted.</li>
+        <li>Serve over jasmine rice, topped with fresh chilli and cilantro if you like.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> chicken must reach a minimum internal temperature of 165&deg;F/74&deg;C. At this slice size the 8&ndash;10 minute simmer clears it easily &mdash; check a thicker piece for no pink.</p>
+      <h4>Storage</h4>
+      <p>Refrigerate up to 3&ndash;4 days; freezes up to 2 months (the coconut sauce can look split after thawing &mdash; stir over gentle heat and it comes back together). Reheat covered in the microwave 2&ndash;3 minutes, or in a pan with a splash of water. Store the rice separately.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>Thai Chilli Basil Chicken</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag batch">batch</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 2 &middot; ~10 min active &middot; ~15 min total &middot; reheats well as a stir-fry over rice</p>
+      <p class="source">Source: <a href="https://www.recipetineats.com/thai-basil-chicken-stir-fry/" target="_blank" rel="noopener">RecipeTin Eats</a> &middot; 4.93&#9733; (163 ratings). Cooked and scored 5&#9733; by us &mdash; in the repo (<code>recipes/thai-basil-chicken-stir-fry.md</code>). Followed as written.</p>
+      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (moderate):</strong> 2 large garlic cloves plus the white of the green onion carry fructans (green tops are fine). Lighter option: use 1 tbsp garlic-infused oil and only the green onion tops.</p>
+      <h4>Ingredients</h4>
+      <ul>
+        <li>225 g (7 oz) skinless, boneless chicken thigh, cut into bite-size pieces</li>
+        <li>1 green onion, cut into 4 cm (2") lengths</li>
+        <li>1 cup Thai basil leaves, loosely packed (Holy Basil if available)</li>
+        <li>2 large garlic cloves, finely chopped</li>
+        <li>1 bird&rsquo;s eye or Thai chilli, deseeded and finely chopped</li>
+        <li>1&frac12; tbsp oil (peanut, vegetable, or canola)</li>
+        <li><em>Sauce:</em> 2 tsp oyster sauce, 1 tsp light soy sauce, 1 tsp dark soy sauce, 1 tsp sugar, 2 tbsp water</li>
+        <li>Steamed jasmine rice, to serve</li>
+      </ul>
+      <h4>Steps</h4>
+      <ol>
+        <li>Combine the sauce ingredients in a small bowl; set aside.</li>
+        <li>Heat the oil in a wok or pan over high heat until it shimmers.</li>
+        <li>Add the garlic and chilli; stir constantly 10 sec until fragrant &mdash; don&rsquo;t let the garlic brown.</li>
+        <li>Add the white part of the green onion and the chicken; stir-fry ~2 min until cooked through (no pink, juices run clear).</li>
+        <li>Add the sauce; cook ~1 min until it reduces to a thick, glossy coating.</li>
+        <li>Toss in the green onion tops and basil; stir just until the basil wilts, 15&ndash;20 sec.</li>
+        <li>Serve immediately over jasmine rice.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> chicken to 165&deg;F/74&deg;C &mdash; at this small dice, 2 min of high heat is enough; check for no pink.</p>
+      <h4>Storage</h4>
+      <p>Fridge up to 3&ndash;4 days. Reheat in a hot pan or microwave 1&ndash;2 min; the basil darkens slightly but flavor holds.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>Instant Pot Beef &amp; Kidney Bean Chili</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag batch">batch</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 4&ndash;6 (2 people &times; 2&ndash;3 meals) &middot; ~15 min active &middot; ~45 min total &middot; Instant Pot, reheats excellently, freezes well</p>
+      <p class="source">Source: <a href="https://www.pressurecookrecipes.com/instant-pot-chili/" target="_blank" rel="noopener">Pressure Cook Recipes</a> &middot; 4.97&#9733; (691 ratings). Cooked and scored 5&#9733; by us &mdash; in the repo (<code>recipes/instant-pot-beef-kidney-bean-chili.md</code>). Followed as written.</p>
+      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (moderate):</strong> onion, garlic, and the kidney beans are the notable triggers here. Lighter option: swap the onion for the green tops of green onions and use garlic-infused oil in place of the minced garlic; keep the kidney bean portion modest per serving since beans are the harder trigger to substitute away.</p>
+      <h4>Chili</h4>
+      <ul>
+        <li>1&ndash;1&frac12; lb ground beef</li>
+        <li>1 medium onion, diced (or the green tops of 2&ndash;3 green onions &mdash; see FODMAP note)</li>
+        <li>4 garlic cloves, minced (or 1 tbsp garlic-infused oil &mdash; see FODMAP note)</li>
+        <li>2 cans (540 mL/19 oz each) red kidney beans, drained and rinsed</li>
+        <li>3 tbsp (49 g) tomato paste</li>
+        <li>1 can (28 oz) crushed tomatoes</li>
+        <li>1&ndash;2 tbsp (8&ndash;16 g) chili powder</li>
+        <li>1 tbsp (6 g) ground cumin</li>
+        <li>1 tsp (1 g) dried oregano</li>
+        <li>1 tbsp (15 mL) olive oil</li>
+        <li>1 tbsp (15 mL) apple cider vinegar, optional</li>
+        <li>Brown sugar, kosher salt, black pepper, to taste</li>
+      </ul>
+      <h4>Umami Stock Mixture</h4>
+      <ul>
+        <li>1 cup (250 mL) unsalted chicken stock</li>
+        <li>2 tbsp (30 mL) fish sauce</li>
+        <li>1 tbsp (15 mL) regular soy sauce</li>
+        <li>1 tsp (2.5 g) unsweetened cocoa powder</li>
+      </ul>
+      <p><em>Optional garnish:</em> lime wedges, sour cream, diced jalape&ntilde;o, green onions, shredded cheddar</p>
+      <h4>Equipment</h4>
+      <p>Instant Pot / electric pressure cooker, wooden spoon, measuring cup</p>
+      <h4>Steps</h4>
+      <ol>
+        <li>Season the ground beef with salt and pepper. Set the Instant Pot to Saut&eacute; (More/High). Add the olive oil, then brown the beef 5&ndash;7 min, breaking it up and stirring occasionally, until no longer pink. Transfer the beef to a bowl, reserving the juices left in the pot.</li>
+        <li>While the beef browns, whisk the chicken stock, fish sauce, soy sauce, and cocoa powder together in a measuring cup &mdash; this is the umami stock mixture.</li>
+        <li>With the pot still on Saut&eacute;, add the diced onion, garlic, cumin, chili powder, and oregano (or the FODMAP swaps). Saut&eacute; about 5 min, stirring, until fragrant and the onion has softened.</li>
+        <li>Pour in about &frac12; cup of the stock mixture and scrub the bottom of the pot firmly with a wooden spoon to release any browned bits &mdash; this deglazing step prevents a &ldquo;burn&rdquo; warning during pressure cooking.</li>
+        <li>Return the browned beef and its reserved juices to the pot along with the remaining stock mixture. Stir in the drained kidney beans. Spoon the tomato paste and crushed tomatoes on top <strong>without stirring them in</strong> &mdash; this insulating layer also helps avoid a burn warning.</li>
+        <li>Close and lock the lid, and set the vent knob to sealing. Cook at high pressure for 10 min, then let the pressure release naturally (don't quick-release).</li>
+        <li>Once the pin drops and the lid is safe to open, stir the chili together. If it's thinner than you like, simmer uncovered on Saut&eacute; for a few minutes to reduce. Season to taste with brown sugar, salt, and pepper, and stir in the apple cider vinegar if using.</li>
+        <li>Ladle into bowls and serve with your choice of lime, sour cream, diced jalape&ntilde;o, green onions, or shredded cheddar.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> ground beef must reach a minimum internal temperature of 160&deg;F/71&deg;C. The pressure-cook step (10 min at high pressure, plus natural release) takes the beef and beans well past that point &mdash; doneness is confirmed by the beef being fully cooked through with no pink before it even goes into the pot.</p>
+      <h4>Storage</h4>
+      <p>Refrigerate up to 4&ndash;5 days, or freeze up to 3 months. Reheat on the stovetop over medium-low heat, stirring occasionally, about 5 min, or microwave covered 2&ndash;3 min, stirring halfway through.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>Instant Pot Beef Stew</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag batch">batch</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 4&ndash;6 (2 people &times; 2&ndash;3 meals) &middot; ~25 min active &middot; ~1 hr 30 min total &middot; Instant Pot, reheats excellently, freezes well</p>
+      <p class="source">Source: <a href="https://www.pressurecookrecipes.com/instant-pot-beef-stew/" target="_blank" rel="noopener">Pressure Cook Recipes</a> &middot; 4.99&#9733; (199 ratings). Cooked and scored 5&#9733; by us &mdash; in the repo (<code>recipes/instant-pot-beef-stew.md</code>). Followed as written.</p>
+      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (high):</strong> onion, garlic, and the white mushrooms are the notable triggers here. Lighter option: swap the onions for the green tops of green onions, use garlic-infused oil in place of the minced garlic, and either omit the mushrooms or swap in canned/oyster mushrooms (lower-FODMAP than fresh white mushrooms).</p>
+      <h4>Beef &amp; Oil</h4>
+      <ul>
+        <li>2 lb chuck steak or blade steak (1.5 inches thick), cut into 1.5&ndash;2 inch cubes</li>
+        <li>1 tbsp olive oil</li>
+      </ul>
+      <h4>Vegetables &amp; Seasonings</h4>
+      <ul>
+        <li>12 white mushrooms, thinly sliced (see FODMAP note)</li>
+        <li>2 small onions, thinly sliced (see FODMAP note)</li>
+        <li>3 garlic cloves, crushed and minced (see FODMAP note)</li>
+        <li>2 bay leaves</li>
+        <li>&frac14; tsp dried thyme</li>
+        <li>3&ndash;4 small Yukon gold potatoes, quartered</li>
+        <li>2 medium carrots, cut into 1&frac12;-inch chunks</li>
+        <li>2 celery stalks, cut into 1&frac12;-inch chunks</li>
+        <li>&frac12; cup frozen peas</li>
+        <li>Salt and black pepper, to taste</li>
+      </ul>
+      <h4>Liquids &amp; Flavor</h4>
+      <ul>
+        <li>&frac14; cup sherry wine</li>
+        <li>3 tbsp tomato paste</li>
+      </ul>
+      <h4>Chicken Stock Mixture</h4>
+      <ul>
+        <li>1&frac12; cups unsalted chicken stock</li>
+        <li>1 tbsp Worcestershire sauce</li>
+        <li>1 tbsp regular soy sauce</li>
+        <li>1 tbsp fish sauce</li>
+      </ul>
+      <h4>Equipment</h4>
+      <p>Instant Pot / electric pressure cooker, wooden spoon, cutting board, knife</p>
+      <h4>Steps</h4>
+      <ol>
+        <li>Cut the beef into 1.5&ndash;2 inch cubes and season with salt and pepper. Set the Instant Pot to Saut&eacute; (More/High) and let it get hot. Add the olive oil, then brown the beef in batches, about 7 min per side, until deeply browned on the outside (it doesn't need to be cooked through). Set aside.</li>
+        <li>Optional but recommended: saut&eacute; the mushrooms in the same pot until their moisture evaporates and the edges brown, about 6 min. Season lightly and set aside with the beef.</li>
+        <li>Add the onions and saut&eacute; 3 min until softened, then add the garlic, bay leaves, and thyme; saut&eacute; 1 more min until fragrant.</li>
+        <li>Pour in the sherry wine and scrub the bottom of the pot firmly with a wooden spoon to release any browned bits, letting it reduce slightly &mdash; this deglazing step also prevents a &ldquo;burn&rdquo; warning during pressure cooking.</li>
+        <li>Whisk together the chicken stock, Worcestershire sauce, soy sauce, and fish sauce. Pour into the pot along with the browned beef. Add the potatoes, carrots, and celery. Spoon the tomato paste on top without stirring it in.</li>
+        <li>Close and lock the lid, and set the vent knob to sealing. Cook at high pressure for 32 min, then let the pressure release naturally for 10 min before manually releasing any remaining pressure.</li>
+        <li>Switch back to Saut&eacute; (More) and simmer, breaking down the softened vegetables and stirring, until the stew thickens to your liking &mdash; the potatoes falling apart slightly is what does most of the thickening. Stir in the frozen peas and the reserved mushrooms, and season to taste with salt and pepper. If it's still thin, stir in a cornstarch or flour slurry and simmer a minute more.</li>
+        <li>Ladle into bowls and serve.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> beef must reach a minimum internal temperature of 145&deg;F/63&deg;C for medium doneness, though stewing meat is typically cooked well past that until fork-tender. The 32-min high-pressure cook plus natural release takes the beef well beyond this &mdash; doneness is best judged by the beef being fork-tender, not by temperature.</p>
+      <h4>Storage</h4>
+      <p>Refrigerate up to 4&ndash;5 days, or freeze up to 3 months. Reheat on the stovetop over medium-low heat, stirring occasionally, about 5&ndash;7 min, or microwave covered 2&ndash;3 min, stirring halfway through.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>Baked Salmon with Mayo</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag fresh">fresh-only</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 2 &middot; ~5 min active &middot; ~15 min total &middot; fresh dinner only &mdash; assembled just before baking, doesn't hold or reheat well</p>
+      <p class="source">Source: <a href="https://www.wholesomeyum.com/baked-salmon-with-mayo/" target="_blank" rel="noopener">Wholesome Yum</a> &middot; 5&#9733; (50 ratings). Cooked and scored 5&#9733; by us &mdash; in the repo (<code>recipes/baked-salmon-with-mayo.md</code>). Followed as written.</p>
+      <p class="modnote"><strong>Scaled from source:</strong> halved from the source's 2 lb/4-serving batch to 1 lb/2 servings for this household.</p>
+      <h4>Ingredients</h4>
+      <ul>
+        <li>1 lb salmon fillets (2 fillets, about &frac12; lb each)</li>
+        <li>1 tsp sea salt</li>
+        <li>&frac12; tsp black pepper</li>
+        <li>&frac14; cup mayonnaise</li>
+        <li>2 tbsp grated parmesan cheese</li>
+        <li>&frac12; medium lemon, sliced &frac14;-inch thick</li>
+        <li>Fresh parsley, chopped (optional, for garnish)</li>
+      </ul>
+      <h4>Equipment</h4>
+      <p>Rimmed baking sheet (parchment-lined optional), instant-read thermometer, fish spatula</p>
+      <h4>Steps</h4>
+      <ol>
+        <li>Preheat the oven to 450&deg;F.</li>
+        <li>Pat the salmon fillets dry with paper towels and season both sides with the salt and pepper. Place skin-side down on the baking sheet.</li>
+        <li>Spread the mayonnaise evenly over the top of each fillet. Sprinkle with parmesan, then lay the lemon slices on top.</li>
+        <li>Bake 8&ndash;10 min (roughly 4&ndash;6 min per half-inch of thickness &mdash; most fillets run about 1 inch), until the fish flakes easily with a fork, or reaches 130&ndash;135&deg;F at the thickest part for a moist, medium doneness (pull it at 140&deg;F if you prefer it more well-done).</li>
+        <li>Sprinkle with parsley if using and serve immediately.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> general food-safety guidance for fish is a minimum internal temperature of 145&deg;F/63&deg;C. This recipe intentionally targets a lower pull temperature (130&ndash;140&deg;F) for a moister, flakier result &mdash; a common home-cooking preference for salmon specifically. Cook to the temperature you're comfortable with; use a thermometer rather than guessing.</p>
+      <h4>Storage</h4>
+      <p>Refrigerate leftovers up to 3&ndash;5 days; don't freeze (the mayo topping separates). Reheat gently in a 350&deg;F oven, or eat cold over a salad &mdash; microwave reheating works in a pinch but is more likely to dry the fish out.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>Reverse-Seared Steak</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag fresh">fresh-only</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 2 (one 2"-thick steak split, or two individual 1.5&ndash;2" steaks) &middot; ~5 min active &middot; ~30&ndash;40 min total, mostly hands-off oven time &middot; fresh-only, doesn't reheat well</p>
+      <p class="source">Source: <a href="https://www.seriouseats.com/reverse-seared-steak-recipe" target="_blank" rel="noopener">Serious Eats</a> &middot; 4.7&#9733; (11 ratings). Cooked and scored 5&#9733; by us &mdash; in the repo (<code>recipes/reverse-seared-steak.md</code>). Followed as written &mdash; works with ribeye, strip, porterhouse, T-bone, tri-tip, or filet mignon.</p>
+      <p class="fodmap-flag">No FODMAP concerns &mdash; no onion, garlic, or wheat in this recipe.</p>
+      <h4>Ingredients</h4>
+      <ul>
+        <li>1&ndash;2 thick-cut beef steaks, at least 1&frac12;&ndash;2 inches thick (ribeye, strip, porterhouse, T-bone, tri-tip, or filet mignon all work)</li>
+        <li>Kosher salt and freshly ground black pepper</li>
+        <li>1 tbsp vegetable oil (for the stovetop sear)</li>
+        <li>1 tbsp (15 g) unsalted butter (for the stovetop sear)</li>
+      </ul>
+      <h4>Equipment</h4>
+      <p>Wire rack + rimmed baking sheet, cast iron/carbon steel/heavy stainless skillet, tongs, instant-read thermometer (essential &mdash; this method lives and dies by hitting the right pull temperature)</p>
+      <h4>Steps</h4>
+      <ol>
+        <li>Season the steak(s) generously all over with salt and pepper. For the best crust later, set them on a wire rack over a rimmed baking sheet and refrigerate uncovered overnight to dry out the surface &mdash; optional but worth it if you plan ahead. Otherwise, go straight to step 2.</li>
+        <li>Preheat the oven to 250&deg;F. Set the steak(s) on the wire rack/baking sheet.</li>
+        <li>Cook in the oven until an instant-read thermometer reads your target pull temperature: 105&deg;F for rare, 115&deg;F for medium-rare, 125&deg;F for medium, or 135&deg;F for medium-well. For 1&frac12;"-thick steaks this takes roughly 20&ndash;25 min (rare) up to 35&ndash;40 min (medium-well) &mdash; times vary a lot, so start checking early and often.</li>
+        <li>Just before the steak(s) come out of the oven, heat the vegetable oil in a cast iron or heavy stainless skillet over high heat until it's smoking.</li>
+        <li>Add the steak(s) and butter to the hot skillet. Sear about 45 sec per side until deeply browned, using tongs to hold the steak on its edges against the pan so they brown too.</li>
+        <li>Serve right away &mdash; no resting needed, since the oven step already brought the interior up gently and evenly.</li>
+      </ol>
+      <p><strong>Grilling alternative:</strong> bank all your coals (or turn on only half your gas burners) to one side of the grill. Cook the steak(s) on the cooler side, lid off, checking temperature often, until they hit the same pull temperatures as above. Then build the fire as hot as it'll go (or crank a gas grill to max with the lid closed for 5 min) and sear the steak(s) directly over the heat, turning frequently, about 1&frac12; min total, until charred.</p>
+      <p class="safety"><strong>Safety:</strong> USDA guidance for whole-muscle beef cuts (as opposed to ground beef) is 145&deg;F/63&deg;C with a 3-min rest. This recipe intentionally targets lower pull temperatures (120&ndash;150&deg;F final, depending on doneness) as a personal doneness preference for steak &mdash; standard home-cooking practice since pathogens on whole-muscle cuts live on the exterior, which gets seared at high heat here. Cook to the temperature you're personally comfortable with; a thermometer is not optional for this method.</p>
+      <h4>Storage</h4>
+      <p>Best eaten immediately &mdash; reverse-seared steak doesn't microwave-reheat well (the interior will overcook past its target doneness). If you do have leftovers, reheat gently: wrap in foil in a low (250&deg;F) oven just until warmed through, or eat cold sliced over a salad.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>Roasted and Reverse Seared Prime Rib</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag fresh">fresh-only</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 3&ndash;12 depending on roast size (holiday/special-occasion format &mdash; plan ~1 lb bone-in roast per guest, ~2&ndash;3 lbs/2 ribs for just the two of you) &middot; ~10 min active &middot; ~5&ndash;6 hrs total including a long low-oven cook and a 30&ndash;90 min rest &middot; fresh-only, best carved and served right away</p>
+      <p class="source">Source: <a href="https://www.seriouseats.com/perfect-prime-rib-beef-recipe" target="_blank" rel="noopener">Serious Eats &mdash; J. Kenji L&oacute;pez-Alt</a> &middot; 4.9&#9733; (67 ratings). Cooked and scored 5&#9733; by us &mdash; in the repo (<code>recipes/roasted-reverse-seared-prime-rib.md</code>). Followed as written.</p>
+      <p class="modnote"><strong>Same Protein/Method/Flavor triple as Reverse-Seared Steak</strong> (beef / reverse-sear / salt-pepper), kept as a separate entry: this is a whole bone-in roast cooked low-and-slow for hours with a long flexible rest before the final sear, feeding 3&ndash;12 as a special-occasion centerpiece &mdash; a materially different format and eating experience from a quick individual weeknight steak.</p>
+      <h4>Ingredients</h4>
+      <ul>
+        <li>1 standing rib roast (prime rib), 3&ndash;12 lbs &mdash; bone-in, well-marbled</li>
+        <li>Kosher salt and freshly ground black pepper</li>
+      </ul>
+      <h4>Equipment</h4>
+      <p>Roasting pan with V-rack (or a wire rack set in a rimmed baking sheet), instant-read thermometer, aluminum foil, carving knife</p>
+      <h4>Steps</h4>
+      <ol>
+        <li>Season the roast generously all over with salt and pepper. For the best crust, do this 1&ndash;4 days ahead and let it sit uncovered on a rack in the fridge &mdash; the salt seasons deeper and the surface dries out, which browns better later. Otherwise, season right before cooking and move on.</li>
+        <li>Preheat the oven to its lowest possible setting (150&deg;F is ideal; many ovens bottom out around 200&ndash;250&deg;F &mdash; that works too). Set the roast fat-cap-up on the V-rack in a roasting pan (or the wire rack/baking sheet).</li>
+        <li>Roast until an instant-read thermometer in the center reads 120&ndash;125&deg;F for rare, 130&deg;F for medium-rare, or 135&deg;F for medium/medium-well. At 150&deg;F this takes roughly 5&frac12;&ndash;6&frac12; hours; at 250&deg;F, roughly 3&frac12;&ndash;4 hours &mdash; actual time varies a lot with roast size and your oven, so start checking well before the low end.</li>
+        <li>Pull the roast out, tent it loosely with foil, and rest it in a warm spot for 30 min up to 1&frac12; hours. Meanwhile, crank the oven to its highest setting (500&ndash;550&deg;F). If your timing runs long and the roast is ready well before you want to serve, hold it in a 200&deg;F oven for up to 45 min instead of resting indefinitely.</li>
+        <li>About 10 min before serving, uncover the roast and return it to the hot oven for 6&ndash;10 min, until the crust is deeply browned and crackly.</li>
+        <li>Carve and serve immediately.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> USDA guidance for whole-muscle beef roasts is 145&deg;F/63&deg;C with a 3-min rest. This recipe intentionally targets lower pull temperatures (120&ndash;135&deg;F) as a doneness preference, standard practice for prime rib, since contamination risk on a whole-muscle roast lives on the exterior, which gets seared at very high heat here. Cook to the temperature you're personally comfortable with; a thermometer is essential.</p>
+      <h4>Storage</h4>
+      <p>Best carved and eaten right away. Leftover slices keep 3&ndash;4 days refrigerated; reheat gently (foil-wrapped in a 250&deg;F oven, or a quick warm in a pan) since high heat will push the pink center past medium-rare. Leftovers make excellent roast beef sandwiches served cold or barely warmed.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>Classic Smash Burgers</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag fresh">fresh-only</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 4 double-patty burgers (2 people &times; 2 burgers) &middot; ~18 min active &middot; ~30 min total &middot; best eaten fresh &mdash; not a reheat/transport dish</p>
+      <p class="source">Source: <a href="https://natashaskitchen.com/smash-burger-recipe/" target="_blank" rel="noopener">Natasha's Kitchen</a> &middot; 4.98&#9733; (325 ratings). Cooked and scored 5&#9733; by us. Followed as written.</p>
+      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (high):</strong> the red onion topping and the wheat bun are the notable triggers here. Lighter option: swap the red onion for pickled onion in a small amount or the green tops of green onions, and swap the brioche bun for a gluten-free bun or a lettuce wrap. Garlic powder in the patty seasoning is optional and can be omitted.</p>
+      <h4>Patties</h4>
+      <ul>
+        <li>1&frac12; lb ground beef (80/20), divided into 8 portions (~3 oz each)</li>
+        <li>Salt, to taste</li>
+        <li>Black pepper, to taste</li>
+        <li>Garlic powder, optional (see FODMAP note)</li>
+        <li>4 slices medium cheddar cheese</li>
+      </ul>
+      <h4>Sauce</h4>
+      <ul>
+        <li>&#8531; cup mayonnaise</li>
+        <li>1 tsp yellow mustard</li>
+      </ul>
+      <h4>Toppings</h4>
+      <ul>
+        <li>4 burger buns (brioche recommended)</li>
+        <li>2 cups shredded iceberg lettuce</li>
+        <li>1 large tomato, sliced</li>
+        <li>&frac12; red onion, thinly sliced (see FODMAP note)</li>
+        <li>2 dill pickles, cut into 12 slices total</li>
+      </ul>
+      <h4>Equipment</h4>
+      <p>Griddle or cast-iron skillet, burger press (or a sturdy flat-bottomed object), parchment paper squares, metal spatula, mixing bowl</p>
+      <h4>Steps</h4>
+      <ol>
+        <li>Divide the ground beef into 8 equal portions (~3 oz each) and roll into loose balls. Cover and refrigerate until ready to cook &mdash; keeping the beef cold helps it hold together while smashing.</li>
+        <li>Stir the mayonnaise and mustard together in a small bowl for the sauce; set aside.</li>
+        <li>Prep all toppings ahead of time: shred the lettuce, slice the tomato, thinly slice the onion, and slice the pickles.</li>
+        <li>Butter the cut sides of the buns and toast over medium heat in a dry skillet until golden brown, 1&ndash;2 minutes. Set aside.</li>
+        <li>Heat the griddle or skillet over medium-high heat until visibly hot (a drop of water should sizzle and evaporate almost instantly). Place 2&ndash;4 beef balls on the hot surface, spaced apart. Immediately lay a square of parchment paper over each ball and firmly press down with a burger press (or a flat, heavy object) to smash into a thin patty, about &frac14;-inch thick.</li>
+        <li>Peel off the parchment. Season the exposed side with salt, pepper, and garlic powder if using. Add &frac12; tsp of the mayo-mustard sauce on top. Cook undisturbed for about 2 minutes, until the bottom is deeply browned and crisp at the edges &mdash; you'll see the edges turn dark and lacy.</li>
+        <li>Flip each patty and cook 1 minute more. Top half of the patties with a slice of cheddar, then stack the other patty on top (cheese side in) so each burger is a double patty with melted cheese in the middle.</li>
+        <li>Assemble: spread sauce on the bottom bun, then layer pickles, lettuce, tomato, and onion. Add the double patty stack and the top bun.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> ground beef must reach a minimum internal temperature of 160&deg;F/71&deg;C. Smash-cooked patties are thin and cooked hot and fast, so by the time both sides are well-browned they're reliably past this point &mdash; texture (firm, no pink) is the practical doneness cue since patties are too thin to probe reliably.</p>
+      <h4>Storage</h4>
+      <p>Best assembled and eaten immediately &mdash; this isn't a leftovers or lunch-transport dish (crispy patty, soft bun, fresh toppings). If you do have leftover cooked patties, store them separately from the buns/toppings in the fridge up to 2 days and reheat in a hot dry skillet, ~1 minute per side, then rebuild the burger fresh.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>Crispy Pan-Fried Lemongrass Chicken Thighs</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag fresh">fresh-only</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 2 (4 bone-in, skin-on thighs) &middot; ~10 min active + 1 hr marinate &middot; ~25 min cook &middot; best fresh, skin won&rsquo;t stay crispy reheated</p>
+      <p class="source">Source: <a href="https://iamafoodblog.com/crispy-pan-fried-lemongrass-chicken-recipe/" target="_blank" rel="noopener">I Am A Food Blog</a> &middot; no star rating shown on site. Cooked and scored 5&#9733; by us. Followed as written.</p>
+      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (high):</strong> the marinade uses 1 small shallot + 2 cloves garlic &mdash; concentrated onion-family aromatics. Lighter option: swap for 1&ndash;2 tbsp garlic-infused oil plus a pinch of green-onion tops.</p>
+      <h4>Ingredients</h4>
+      <ul>
+        <li>1 stalk lemongrass, white part only, finely minced</li>
+        <li>1 small shallot, minced</li>
+        <li>2 cloves garlic, minced</li>
+        <li>2 tsp sugar</li>
+        <li>1 tbsp fish sauce</li>
+        <li>&frac14;&ndash;&frac12; tsp ground black pepper</li>
+        <li>4 bone-in, skin-on chicken thighs</li>
+        <li>Oil for the pan</li>
+        <li>Steamed rice, to serve; lettuce and tomato, optional</li>
+      </ul>
+      <h4>Steps</h4>
+      <ol>
+        <li>Combine the minced lemongrass, shallot, garlic, sugar, fish sauce, and black pepper in a shallow bowl or ziplock bag.</li>
+        <li>Add the chicken thighs and coat thoroughly. Marinate at least 1 hour, or overnight for more flavor.</li>
+        <li>Cook rice, timed to finish with the chicken.</li>
+        <li>Heat a thin layer of oil in a heavy-bottomed pan over medium heat until it shimmers (moves easily, faint shimmer).</li>
+        <li>Lay the thighs skin-side down. Cook 15&ndash;20 min without moving, until the skin is deep golden-brown and crispy &mdash; don&rsquo;t flip early, the skin needs the full time to render.</li>
+        <li>Flip and cook ~5 min more, checking near the bone for doneness (~25 min total).</li>
+        <li>Serve over rice with lettuce and tomato if desired.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> chicken to 165&deg;F/74&deg;C at the thickest part near the bone &mdash; bone-in thighs can look done outside before the middle is.</p>
+      <h4>Storage</h4>
+      <p>Best fresh. If storing, fridge up to 3 days; re-crisp in a hot dry pan or toaster oven, not the microwave.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>Laksa Noodle Soup</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag batch">batch</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 2 large bowls &middot; ~15 min active &middot; ~1 hr total &middot; broth reheats well, keep noodles separate</p>
+      <p class="source">Source: <a href="https://www.recipetineats.com/laksa-soup/" target="_blank" rel="noopener">RecipeTin Eats</a> &middot; 4.97&#9733; (340 ratings). Cooked and scored 5&#9733; by us &mdash; in the repo (<code>recipes/laksa-noodle-soup.md</code>). Followed as written.</p>
+      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (high):</strong> 2 cloves fresh garlic plus store-bought laksa paste, which itself typically contains onion/garlic &mdash; a real, likely high FODMAP load. Lighter option: swap the garlic for garlic-infused oil; check the laksa paste's ingredient list for where onion/garlic falls.</p>
+      <h4>Chicken Stock</h4>
+      <ul>
+        <li>2 cups (500 ml) chicken stock/broth</li>
+        <li>1 cup (250 ml) water</li>
+        <li>3 chicken drumsticks</li>
+      </ul>
+      <h4>Laksa Broth</h4>
+      <ul>
+        <li>1&frac12; tbsp oil</li>
+        <li>2 garlic cloves, minced (or garlic-infused oil &mdash; see flag)</li>
+        <li>2 cm ginger, finely grated</li>
+        <li>1 lemongrass stalk, white part grated</li>
+        <li>2 bird's eye chillies, finely chopped</li>
+        <li>&frac12; cup (135 g) laksa paste</li>
+        <li>400 ml can coconut milk</li>
+        <li>2 tsp fish sauce</li>
+      </ul>
+      <h4>Noodles + Toppings</h4>
+      <ul>
+        <li>50 g dried vermicelli noodles</li>
+        <li>100 g hokkien noodles (optional)</li>
+        <li>80 g bean sprouts</li>
+        <li>80 g tofu puffs, cut in half (or pan-fried cubes of firm tofu)</li>
+      </ul>
+      <h4>Laksa Chilli Sauce</h4>
+      <ul>
+        <li>&frac12; tsp sugar</li>
+        <li>1&frac12; tsp soy sauce</li>
+        <li>&frac12; garlic clove, minced</li>
+        <li>1&frac12; tsp laksa paste</li>
+        <li>1 tbsp Sriracha sauce</li>
+        <li>1 tbsp chilli paste from jar</li>
+        <li>1 tbsp vegetable oil</li>
+      </ul>
+      <h4>Garnishes</h4>
+      <ul>
+        <li>Fresh coriander/cilantro</li>
+        <li>Lime wedges</li>
+        <li>Crispy fried shallots (optional)</li>
+        <li>Finely sliced red chilli (optional)</li>
+      </ul>
+      <h4>Steps</h4>
+      <ol>
+        <li>Chicken stock: place the stock ingredients in a medium saucepan over high heat; bring to a simmer, then reduce to medium-high. Cook 25 min, until the chicken flesh falls easily from the bone and the liquid has reduced by about a third. Discard the skin; pull the flesh into a bowl; discard the bones. Set the broth aside.</li>
+        <li>Laksa chilli sauce: mix all ingredients in a small bowl. Set aside at least 20 min.</li>
+        <li>Laksa broth: heat the oil in a large saucepan over medium-low heat. Add garlic and ginger; saut&eacute; 20 seconds until fragrant (don't let it brown). Add the lemongrass and chillies; cook 1 min.</li>
+        <li>Add the laksa paste; increase heat to medium and cook 2 min, stirring constantly, until fragrant.</li>
+        <li>Add the chicken stock, coconut milk, fish sauce, and 2 tsp of the laksa chilli sauce. Cover and simmer 10 min.</li>
+        <li>Taste and adjust &mdash; lime juice for sourness, fish sauce for saltiness. Add the tofu puffs (or fried tofu). Turn off heat, leave covered 5 min.</li>
+        <li>Cook the noodles per packet directions. Divide between 2 bowls; top with shredded chicken. Ladle the hot broth over; top with bean sprouts and garnishes. Serve with the laksa chilli sauce on the side.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> chicken to at least 165&deg;F/74&deg;C &mdash; the 25-min simmer well exceeds this; judge by the flesh falling easily from the bone.</p>
+      <h4>Storage</h4>
+      <p>Fridge broth and chicken up to 3&ndash;4 days; store noodles/bean sprouts separately to avoid sogginess. Reheat broth on the stovetop or microwave until steaming, then combine with noodles at serving time.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>One-Pan &ldquo;Marry Me&rdquo; Chicken Orzo</h3><span class="tag mbkk">MBKK 5&#9733;</span><span class="tag batch">batch</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 6 &middot; ~15 min active &middot; ~35 min total &middot; grain-and-sauce combo, reheats well</p>
+      <p class="source">Source: <a href="https://kalejunkie.com/one-pan-marry-me-chicken-orzo/" target="_blank" rel="noopener">Kale Junkie</a> &middot; 4.77&#9733; (135 ratings). Cooked and scored 5&#9733; by us. Followed as written.</p>
+      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (high):</strong> 4&ndash;5 cloves mashed garlic is a substantial dose. Lighter option: swap for 2&ndash;3 tbsp garlic-infused oil in the saut&eacute; step &mdash; this mutes the &ldquo;marry me&rdquo; garlic punch, a real tradeoff.</p>
+      <h4>Ingredients</h4>
+      <ul>
+        <li>1.5 lb boneless, skinless chicken breast, cubed</li>
+        <li>2 tbsp olive oil</li>
+        <li>4&ndash;5 cloves garlic, mashed</li>
+        <li>&frac34; cup sun-dried tomatoes (packed in oil, drained)</li>
+        <li>2 tsp Italian seasoning</li>
+        <li>2 tsp paprika</li>
+        <li>&frac12; tsp kosher salt &middot; 1 tsp black pepper</li>
+        <li>1 cup orzo</li>
+        <li>2&frac34; cups chicken broth or water</li>
+        <li>&frac34; cup full-fat coconut milk or heavy cream</li>
+        <li>2 large handfuls fresh spinach</li>
+        <li>&frac34; cup freshly grated Parmesan cheese</li>
+      </ul>
+      <h4>Steps</h4>
+      <ol>
+        <li>Pat the chicken dry and cut into cubes.</li>
+        <li>Heat a large skillet over medium-high; add the olive oil.</li>
+        <li>Once the oil shimmers, add the chicken; cook 2&ndash;3 min until the edges turn opaque and lightly browned.</li>
+        <li>Add the sun-dried tomatoes, garlic, Italian seasoning, paprika, salt, and pepper; cook 3&ndash;4 min, stirring, until fragrant and the chicken is mostly cooked through.</li>
+        <li>Add the orzo and broth; stir, scraping up any browned bits.</li>
+        <li>Reduce to medium, cover, cook 12 min, stirring occasionally so the orzo doesn&rsquo;t stick.</li>
+        <li>Once the orzo is tender, stir in the coconut milk (or cream) and spinach until the spinach wilts, 1&ndash;2 min.</li>
+        <li>Stir in the Parmesan until melted. Serve immediately.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> chicken to 165&deg;F/74&deg;C &mdash; check a larger cube for no pink and clear juices.</p>
+      <h4>Storage</h4>
+      <p>Fridge up to 4 days. Orzo drinks up liquid &mdash; reheat with a splash of broth or water stirred in to loosen the sauce.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>Filipino Chicken Adobo</h3><span class="tag mbkk">MBKK 4&#9733;</span><span class="tag batch">batch</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 4 (2 dinners + 2 lunches) &middot; ~10 min active &middot; 20 min marinating &middot; ~45 min on the stove &middot; reheats well over rice</p>
+      <p class="source">Source: <a href="https://www.recipetineats.com/filipino-chicken-adobo/" target="_blank" rel="noopener">RecipeTin Eats</a> &middot; 4.90&#9733; (328 ratings). Cooked and scored 4&#9733; by us &mdash; in the repo (<code>recipes/filipino-chicken-adobo.md</code>). Made as written and sat fine.</p>
+      <p class="modnote"><strong>Modified from source:</strong> the main recipe uses boneless thighs. This uses the source&rsquo;s own drumstick option from its Note 1: add &frac34; cup extra water and simmer 30 minutes. Expect a little less glaze clinging to the meat than with thighs.</p>
+      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (moderate):</strong> 6 garlic cloves and a small onion. Lighter option: skip the onion, use garlic-infused oil for the frying oil, and use only green onion tops.</p>
+      <h4>Chicken &amp; Marinade</h4>
+      <ul>
+        <li>About 2.5 lb (~1.1 kg) chicken drumsticks</li>
+        <li>3 garlic cloves, minced</li>
+        <li>&frac13; cup (85 ml) all-purpose or light soy sauce (not dark soy)</li>
+        <li>&frac13; cup + 2 tbsp white vinegar</li>
+        <li>3 dried bay leaves (or 4 fresh)</li>
+      </ul>
+      <h4>For Cooking</h4>
+      <ul>
+        <li>2 tbsp oil, divided (vegetable, canola or peanut)</li>
+        <li>3 garlic cloves, minced</li>
+        <li>1 small brown onion, diced</li>
+        <li>2&frac14; cups (560 ml) water (the source&rsquo;s 1&frac12; cups plus &frac34; cup for drumsticks)</li>
+        <li>2 tbsp brown sugar</li>
+        <li>1 tbsp whole black peppercorns (or 2 tsp coarse cracked pepper)</li>
+      </ul>
+      <p><em>To serve:</em> 2 sliced green onions; steamed jasmine rice</p>
+      <h4>Equipment</h4>
+      <p>Large deep skillet, mixing bowl, tongs, instant-read thermometer if you have one</p>
+      <h4>Steps</h4>
+      <ol>
+        <li>Combine the chicken and marinade ingredients in a bowl. Marinate at least 20 minutes, or up to overnight in the fridge.</li>
+        <li>Heat 1 tbsp oil in the skillet over high heat until it shimmers (the surface looks wavy). Lift the chicken out, keeping the marinade, and sear it until browned on all sides, a few minutes in total. It should not be cooked through yet. Move it to a plate.</li>
+        <li>Add the remaining oil. Cook the garlic and onion 1&frac12; minutes, until fragrant and starting to soften.</li>
+        <li>Add the reserved marinade, water, sugar and pepper. Bring to a simmer (steady small bubbles), then turn the heat to medium-high and simmer 5 minutes.</li>
+        <li>Return the chicken. Simmer uncovered about 30 minutes, turning halfway, until the meat pulls back from the bone and the sauce has cooked down to a thick, jam-like syrup.</li>
+        <li>If the sauce isn&rsquo;t thick enough, move the chicken to a plate and simmer the sauce by itself. It thickens much faster that way. Return the chicken and turn it to coat.</li>
+        <li>Serve over rice with green onions. The sauce is strong, so you probably won&rsquo;t need all of it. Save the extra for fried rice.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> chicken must reach at least 165&deg;F/74&deg;C at the thickest part, away from the bone. Without a thermometer, the juices should run clear and no pink should remain at the bone.</p>
+      <h4>Storage</h4>
+      <p>The source gives no storage guidance, so this is general advice: refrigerate up to 3&ndash;4 days, or freeze up to 3 months. Microwave covered 2&ndash;3 minutes, until steaming, and keep the rice separate.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>Almond Butter Tofu Stir-Fry</h3><span class="tag mbkk">MBKK 4&#9733;</span><span class="tag veg">veg</span><span class="tag batch">batch</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 4 (doubled from the source&rsquo;s 2, for lunches) &middot; ~20 min active &middot; ~1 hr 5 min total, most of it hands-off oven time for the tofu &middot; reheats well</p>
+      <p class="source">Source: <a href="https://minimalistbaker.com/almond-butter-tofu-stir-fry/" target="_blank" rel="noopener">Minimalist Baker</a> &middot; 4.89&#9733; (143 ratings). Cooked and scored 4&#9733; by us &mdash; in the repo (<code>recipes/almond-butter-tofu-stir-fry.md</code>).</p>
+      <p class="modnote"><strong>Modified from source:</strong> doubled for lunches. The source uses 2&ndash;3 small spicy peppers (cherry bomb) and notes that bell peppers work but are milder; this version uses sweet peppers from the sale bag. To keep the heat, add the full amount of chili garlic sauce or a minced Thai chili.</p>
+      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (low):</strong> no onion or fresh garlic. The only garlic is the small amount in the chili garlic sauce, and maple syrup is a low-FODMAP sweetener. Lighter option: use red pepper flakes instead of the chili garlic sauce, which removes the garlic entirely.</p>
+      <h4>Tofu</h4>
+      <ul>
+        <li>2 packages (12 oz / ~350 g each) extra-firm tofu</li>
+      </ul>
+      <h4>Marinade / Sauce</h4>
+      <ul>
+        <li>4 tbsp toasted sesame oil, divided</li>
+        <li>&frac12; cup (8 tbsp) reduced-sodium soy sauce or tamari</li>
+        <li>6 tbsp maple syrup</li>
+        <li>4 tbsp almond butter (or peanut butter)</li>
+        <li>4 tbsp lime juice (about 2&ndash;3 limes)</li>
+        <li>2&ndash;4 tsp chili garlic sauce (or 1 tsp red pepper flakes)</li>
+      </ul>
+      <h4>Vegetables</h4>
+      <ul>
+        <li>2 lb green beans, ends trimmed</li>
+        <li>4 sweet peppers, cut into bite-size strips</li>
+      </ul>
+      <p><em>To serve:</em> steamed jasmine rice; extra chili garlic sauce or sriracha</p>
+      <h4>Equipment</h4>
+      <p>2 rimmed baking sheets, parchment paper, a clean kitchen towel, something heavy for pressing (a cast-iron pan or a few cans), a large skillet with a lid, a medium bowl, whisk</p>
+      <h4>Steps</h4>
+      <ol>
+        <li>Preheat the oven to 400&deg;F (204&deg;C) and line two baking sheets with parchment. Drain the tofu, wrap the blocks in a clean towel, and set something heavy on top for about 15 minutes while the oven heats. Pressing out the water is what lets the tofu crisp instead of steam.</li>
+        <li>Unwrap the tofu and cut it into small (~&frac34;-inch) cubes. Spread them in a single layer across both sheets, not touching. Bake 25&ndash;30 minutes, until the cubes look puffed, dry on the outside, and golden at the edges. They should feel firm and springy, not soft. Bake longer if you want them chewier.</li>
+        <li>While the tofu bakes, whisk 2 tbsp of the sesame oil with the soy sauce, maple syrup, almond butter, lime juice, and chili garlic sauce in a medium bowl until smooth. Taste: it should be salty, sweet, tangy and a little spicy. Adjust to your liking. Start the rice now too.</li>
+        <li>Tip the hot baked tofu into the sauce and stir to coat. Let it soak 5&ndash;10 minutes, stirring once or twice.</li>
+        <li>Heat a large skillet over medium heat. Lift the tofu out of the bowl with a slotted spoon, leaving most of the sauce behind, and add it to the pan. Cook about 5 minutes, stirring, until the edges are browned and slightly sticky. Move the tofu to a plate.</li>
+        <li>Cook the vegetables in two batches so they steam evenly. For each batch, add 1 tbsp of the remaining sesame oil, half the green beans and peppers, and 2&ndash;3 tbsp of the leftover sauce. Cover and steam 4&ndash;5 minutes, until the beans turn bright green and a knife meets only slight resistance. Remove the first batch and repeat with the second.</li>
+        <li>Return all the vegetables and tofu to the pan, pour in the rest of the sauce, and raise the heat to medium-high. Cook 1&ndash;2 minutes, stirring often, until everything is glossy and the sauce has thickened onto the vegetables. Remove from the heat.</li>
+        <li>Serve over rice, with extra chili garlic sauce or sriracha if you like.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> there&rsquo;s no meat, so there&rsquo;s no internal temperature to hit. Tofu is safe to eat as it comes from the package. Just reheat leftovers until they&rsquo;re steaming hot.</p>
+      <h4>Storage</h4>
+      <p>Refrigerate in airtight containers up to 3 days (the source&rsquo;s guidance). Pack the rice separately or alongside. Microwave covered 1&frac12;&ndash;2 minutes, stirring halfway. The tofu softens a little after a day, but the sauce keeps it flavorful.</p>
+    </div>
+  </details>
+
+  <details class="recipe fav-card">
+    <summary><h3>One Pot Greek Chicken and Lemon Rice</h3><span class="tag mbkk">MBKK 4&#9733;</span><span class="tag batch">batch</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 5 &middot; ~10 min active (plus 20 min&ndash;overnight marinate) &middot; ~1 hr total &middot; reheats well as a rice-and-chicken bowl</p>
+      <p class="source">Source: <a href="https://www.recipetineats.com/one-pot-greek-chicken-lemon-rice" target="_blank" rel="noopener">RecipeTin Eats</a> &middot; 4.89&#9733; (446 ratings). Cooked and scored 4&#9733; by us &mdash; in the repo (<code>recipes/one-pot-greek-chicken-lemon-rice.md</code>). Followed as written.</p>
+      <p class="fodmap-flag">&#9888;&#65039; <strong>FODMAP flag (high):</strong> 4 garlic cloves in the marinade plus a small diced onion in the rice. Lighter option: garlic-infused oil in the marinade, and finely sliced green onion tops instead of the diced onion.</p>
+      <h4>Chicken &amp; Marinade</h4>
+      <ul>
+        <li>5 chicken thighs, skin on, bone in (about 1 kg / 2 lb)</li>
+        <li>1&ndash;2 lemons (zest + 4 tbsp juice)</li>
+        <li>1 tbsp dried oregano</li>
+        <li>4 garlic cloves, minced (see flag)</li>
+        <li>&frac12; tsp salt</li>
+      </ul>
+      <h4>Rice</h4>
+      <ul>
+        <li>1&frac12; tbsp olive oil (separated)</li>
+        <li>1 small onion, finely diced (see flag)</li>
+        <li>1 cup (180 g) long-grain rice, uncooked (jasmine is fine)</li>
+        <li>1&frac12; cups (375 ml) chicken broth</li>
+        <li>&frac34; cup (185 ml) water</li>
+        <li>1 tbsp dried oregano</li>
+        <li>&frac34; tsp salt &middot; black pepper</li>
+        <li>To garnish (optional): chopped parsley or oregano, fresh lemon zest</li>
+      </ul>
+      <h4>Equipment</h4>
+      <p>Deep, heavy oven-safe skillet (about 10&Prime; / 26 cm wide) with a lid or foil, zip-top bag for marinating, tongs</p>
+      <h4>Steps</h4>
+      <ol>
+        <li>Put the chicken, lemon zest and juice, oregano, garlic, and salt in a zip-top bag. Squish to coat and marinate at least 20 minutes, or up to overnight in the fridge.</li>
+        <li>Preheat the oven to 350&deg;F/180&deg;C.</li>
+        <li>Lift the chicken out of the marinade and keep the leftover marinade liquid &mdash; it goes into the rice.</li>
+        <li>Heat &frac12; tbsp olive oil in the skillet over medium-high until it shimmers (the surface ripples and looks wavy). Lay the chicken in skin-side down and leave it alone 3&ndash;4 minutes until the skin is deep golden and releases easily; flip and sear the other side ~2 minutes. It won't be cooked through yet. Move it to a plate.</li>
+        <li>Wipe out the pan with paper towel. Heat the remaining 1 tbsp oil and cook the onion 2&ndash;3 minutes, stirring, until soft and see-through.</li>
+        <li>Add the rice, broth, water, oregano, salt, pepper, and the reserved marinade. Stir and let it bubble 30 seconds.</li>
+        <li>Set the chicken on top of the rice, skin-side up. Cover with the lid (or tightly with foil) and bake 35 minutes.</li>
+        <li>Uncover and bake 10 minutes more, until the liquid is absorbed, the rice is tender when you taste a few grains, and the skin is crisp.</li>
+        <li>Rest 5&ndash;10 minutes off the heat. Garnish with parsley and lemon zest.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> chicken thighs must reach at least 165&deg;F/74&deg;C at the thickest part, away from the bone. No thermometer? Pierce the thickest thigh &mdash; the juices should run clear, not pink.</p>
+      <h4>Storage</h4>
+      <p>Refrigerate up to 3&ndash;4 days. Microwave covered 2&ndash;3 minutes, or reheat in a pan with a splash of water or broth to loosen the rice. Transports well as a bowl.</p>
+    </div>
+  </details>
+  <details class="recipe fav-card">
+    <summary><h3>Shanghai-Style Braised Pork Belly (Hong Shao Rou)</h3><span class="tag mbkk">MBKK 4&#9733;</span><span class="tag batch">batch</span></summary>
+    <div class="recipe-body">
+      <p class="meta">Serves 4&ndash;6 as a main &middot; ~15 min active &middot; ~1 hr 15 min total &middot; reheats excellently (flavor deepens overnight), freezes up to 2 months</p>
+      <p class="source">Source: <a href="https://thewoksoflife.com/shanghai-style-braised-pork-belly/" target="_blank" rel="noopener">The Woks of Life</a> &middot; 4.86&#9733; (270 ratings). Cooked and scored 4&#9733; by us &mdash; in the repo (<code>recipes/shanghai-style-braised-pork-belly.md</code>). Followed as written.</p>
+      <p class="fodmap-flag">No FODMAP concerns &mdash; six ingredients plus water, no onion or garlic. The only wheat is a trace in the soy sauce; use tamari if that matters.</p>
+      <h4>Ingredients</h4>
+      <ul>
+        <li>1&frac12; lb skin-on pork belly (skinless works too), cut into &frac34;-inch thick pieces</li>
+        <li>2 tbsp neutral oil (canola, vegetable, peanut)</li>
+        <li>2 tbsp rock sugar (or granulated sugar)</li>
+        <li>&#8531; cup Shaoxing wine (or dry cooking sherry)</li>
+        <li>2 tbsp regular soy sauce</li>
+        <li>1 tbsp dark soy sauce (for color &mdash; regular soy works if that's all you have)</li>
+        <li>2&ndash;3 cups water</li>
+        <li>Steamed rice, to serve</li>
+      </ul>
+      <h4>Equipment</h4>
+      <p>Heavy pot or wok with a lid, tongs, cutting board, sharp knife</p>
+      <h4>Steps</h4>
+      <ol>
+        <li><strong>Blanch.</strong> Put the pork pieces in a pot, cover with cold water, and bring to a boil over high heat. Boil about 1 minute, until the pork turns opaque grey and grey scum rises to the surface. Drain and rinse the pieces under warm water. This step gives a clean-tasting braise.</li>
+        <li>Wipe the pot dry. Over <strong>low</strong> heat, add the oil and sugar. Let the sugar melt slowly, stirring, until it liquefies and turns light amber/caramel &mdash; 2&ndash;4 minutes. Watch it closely: it goes from melted to burnt (acrid smell, very dark) in seconds.</li>
+        <li>Add the pork. Raise the heat to medium and cook, turning the pieces, until they're lightly browned and coated in the caramel &mdash; 3&ndash;5 minutes.</li>
+        <li>Reduce heat to low. Pour in the Shaoxing wine and let it cook 2 minutes &mdash; the sharp raw-alcohol smell softens as it cooks off.</li>
+        <li>Add both soy sauces and enough water to <em>almost</em> cover the pork (about 2&ndash;3 cups).</li>
+        <li>Bring to a simmer, cover, and cook over medium / medium-low for 45 minutes to 1 hour, stirring every 5&ndash;10 minutes so nothing catches on the bottom and adding a splash of water if it looks dry before the pork is tender. It's done when a piece gives almost no resistance to a chopstick or fork.</li>
+        <li><strong>Reduce.</strong> Uncover, raise the heat to high, and stir more or less constantly until the liquid cooks down to a thick, glossy sauce that clings to the pork &mdash; 5&ndash;10 minutes. Don't walk away for this part; the last minute is when it can scorch.</li>
+        <li>Serve over steamed rice.</li>
+      </ol>
+      <p class="safety"><strong>Safety:</strong> pork belly is a fatty whole-muscle cut &mdash; safe minimum is 145&deg;F/63&deg;C, but this braise takes it far past that to fork-tender, which is where the fat and connective tissue soften. Judge by tenderness, not temperature.</p>
+      <h4>Storage</h4>
+      <p>Refrigerate up to 4 days &mdash; it genuinely tastes better the next day. The fat firms up cold and re-melts on reheating. Microwave covered 2&ndash;3 minutes, or reheat in a pan with a splash of water. Freezes up to 2 months.</p>
+    </div>
+  </details>
+  </div>
+</section>
+
+
+<footer>Meal Planning</footer>
+
+</div>
+
+<script>
+(function () {
+  var el = document.getElementById('page-updated');
+  if (el) {
+    var d = el.getAttribute('data-updated');
+    if (d) {
+      var then = new Date(d + 'T00:00:00'), now = new Date(); now.setHours(0, 0, 0, 0);
+      var days = Math.floor((now - then) / 86400000);
+      el.textContent = days <= 0 ? 'Updated today' : days === 1 ? 'Updated 1 day ago' : 'Updated ' + days + ' days ago';
+    }
+  }
+})();
+
+(function () {
+  var key = 'mealplan-2026-12-28';
+  var checkboxes = Array.prototype.slice.call(document.querySelectorAll('.item input[type="checkbox"]'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  checkboxes.forEach(function (cb, i) {
+    if (saved[i]) cb.checked = true;
+    cb.addEventListener('change', function () {
+      var state = {};
+      checkboxes.forEach(function (cb2, j) { if (cb2.checked) state[j] = true; });
+      localStorage.setItem(key, JSON.stringify(state));
+    });
+  });
+})();
+
+(function () {
+  var pool = document.getElementById('fav-pool');
+  if (!pool) return;
+  var cards = Array.prototype.slice.call(pool.querySelectorAll('.fav-card'));
+  var SHOW = 3;
+  var controls = document.querySelector('.fav-controls');
+  var countEl = document.getElementById('fav-count');
+  var btn = document.getElementById('fav-shuffle');
+  if (cards.length <= SHOW) {
+    // Nothing to rotate — show every favorite and hide the shuffle controls.
+    cards.forEach(function (c) { c.hidden = false; });
+    if (controls) controls.hidden = true;
+    return;
+  }
+  if (countEl) countEl.textContent = 'Showing ' + SHOW + ' of ' + cards.length + ' — a fresh set each visit';
+  function shuffle() {
+    var order = cards.map(function (_, i) { return i; });
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = order[i]; order[i] = order[j]; order[j] = t;
+    }
+    var show = {};
+    order.slice(0, SHOW).forEach(function (idx) { show[idx] = true; });
+    cards.forEach(function (card, i) {
+      card.hidden = !show[i];
+      if (card.hidden) card.open = false;
+    });
+  }
+  shuffle();
+  if (btn) btn.addEventListener('click', shuffle);
+})();
+</script>
+
+</body>
+</html>
